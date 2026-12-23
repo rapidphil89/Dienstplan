@@ -21,12 +21,7 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.22);
       --today-bg: rgba(200, 16, 46, 0.18);
-      --today-border: rgba(248, 113, 113, 0.65);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -40,15 +35,6 @@
       min-height: 100%;
     }
 
-    .top-stripe {
-      height: 5px;
-      background: var(--red-stripe);
-      width: 100%;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-
     .app-shell {
       max-width: 780px;
       margin: 0 auto;
@@ -56,34 +42,40 @@
       display: flex;
       flex-direction: column;
       background: var(--bg-app);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .top-stripe {
+      height: 5px;
+      background: var(--red-stripe);
+      width: 100%;
+      flex: 0 0 auto;
     }
 
     header.app-header {
       background: linear-gradient(180deg, var(--bg-header) 0%, #081024 100%);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px 12px;
-      position: sticky;
-      top: 5px;
-      z-index: 50;
+      padding: 9px 12px 10px;
+      flex: 0 0 auto;
     }
 
     .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.08em;
       line-height: 1;
@@ -91,8 +83,8 @@
     }
 
     .shield-icon {
-      width: 22px;
-      height: 25px;
+      width: 20px;
+      height: 23px;
       flex: 0 0 auto;
       display: block;
     }
@@ -113,73 +105,83 @@
     .today-pill:active { transform: scale(0.96); }
 
     .header-controls {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    select.ctrl-select,
-    button.ctrl-btn {
-      height: 36px;
-      border-radius: 10px;
+    select.ctrl-select {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 10px;
+      cursor: pointer;
+    }
+
+    button.switch-btn {
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text);
       font-size: 13px;
-      font-weight: 600;
-      padding: 0 11px;
-      cursor: pointer;
-    }
-
-    select.ctrl-select {
-      background-color: var(--accent);
-      border-color: rgba(147, 197, 253, 0.45);
-      color: #fff;
       font-weight: 700;
+      padding: 0 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
-
-    button.ctrl-btn.active {
-      background: var(--accent);
+    button.switch-btn.is-overview {
+      background: rgba(37, 99, 235, 0.24);
       border-color: rgba(147, 197, 253, 0.55);
-      color: #fff;
+      color: #dbeafe;
     }
 
     button.icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
+    }
+
+    #planView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
 
     .month-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: var(--bg-row);
       border-bottom: 1px solid var(--border);
       gap: 8px;
     }
 
-    .month-label {
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-      flex: 1;
-    }
+    .month-label { font-size: 14px; font-weight: 700; text-align: center; flex: 1; }
 
     .nav-btn {
       width: 32px;
-      height: 32px;
+      height: 30px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -190,9 +192,9 @@
 
     .table-head {
       display: grid;
-      grid-template-columns: 56px 46px 46px 1fr auto;
+      grid-template-columns: 54px 44px 44px 1fr auto;
       align-items: center;
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -202,21 +204,18 @@
       text-transform: uppercase;
     }
 
-    .cal-list {
-      flex: 1;
-      overflow-y: auto;
-    }
+    .cal-list { flex: 1; overflow-y: auto; }
 
     .cal-row {
       display: grid;
-      grid-template-columns: 56px 46px 46px 1fr auto;
+      grid-template-columns: 54px 44px 44px 1fr auto;
       align-items: center;
       gap: 6px;
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-row);
       cursor: pointer;
-      min-height: 48px;
+      min-height: 46px;
     }
 
     .cal-row:nth-child(even) { background: var(--bg-row-alt); }
@@ -225,9 +224,7 @@
       background: var(--today-bg);
       box-shadow: inset 3px 0 0 var(--red-stripe);
     }
-    .cal-row.pulse-highlight {
-      animation: rowPulse 1.5s ease;
-    }
+    .cal-row.pulse-highlight { animation: rowPulse 1.5s ease; }
 
     @keyframes rowPulse {
       0% { background: rgba(239, 68, 68, 0.45); }
@@ -252,12 +249,7 @@
       box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.45);
     }
 
-    .entry-col {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      min-width: 0;
-    }
+    .entry-col { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 
     .badge {
       font-size: 11px;
@@ -317,12 +309,11 @@
       white-space: nowrap;
     }
 
-    /* Übersicht */
     .overview-wrap {
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card {
@@ -341,29 +332,12 @@
       margin-bottom: 8px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .kpi-box {
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box { background: var(--bg-row); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .kpi-val { font-size: 18px; font-weight: 800; color: #fbbf24; }
     .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .range-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .range-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .pill {
       border: 1px solid var(--border-strong);
       background: var(--bg-row);
@@ -384,7 +358,6 @@
       height: 110px;
       padding-top: 10px;
     }
-
     .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
     .bar-fill { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #60a5fa, #2563eb); min-height: 2px; }
     .bar-lbl { font-size: 10px; color: var(--text-muted); }
@@ -401,7 +374,6 @@
       font-size: 13px;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -426,7 +398,7 @@
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
+    .field input, .field select {
       width: 100%;
       border-radius: 9px;
       border: 1px solid var(--border-strong);
@@ -438,31 +410,15 @@
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .jd-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="top-stripe"></div>
   <div class="app-shell">
+    <div class="top-stripe"></div>
     <header class="app-header">
       <div class="header-top">
         <div class="brand">
@@ -487,8 +443,10 @@
           <option value="C2" selected>C2</option>
           <option value="WD">Wechseldienst</option>
         </select>
-        <button id="tabPlanBtn" class="ctrl-btn active" type="button">Kalender</button>
-        <button id="tabOverviewBtn" class="ctrl-btn" type="button">Übersicht</button>
+        <button id="viewSwitchBtn" class="switch-btn" type="button" title="Zwischen Kalender und Übersicht wechseln">
+          <span id="viewSwitchLabel">Kalender</span>
+          <span style="opacity:0.7;">⇄</span>
+        </button>
         <button id="settingsBtn" class="icon-btn" type="button" title="Export / Import">⚙</button>
       </div>
     </header>
@@ -544,7 +502,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div class="card-title" style="margin:0;">Überstunden-Protokoll</div>
-          <select id="sortOtSelect" class="ctrl-btn" style="height:30px;font-size:12px;">
+          <select id="sortOtSelect" class="ctrl-select" style="height:30px;font-size:12px;">
             <option value="desc">Absteigend (Datum)</option>
             <option value="asc">Aufsteigend (Datum)</option>
             <option value="hours-desc">Stunden (höchste)</option>
@@ -673,7 +631,7 @@
       { T: "B",  N: "C1" },
       { T: "A",  N: "B2" }
     ];
-    const ANCHOR_DATE = new Date(Date.UTC(2026, 11, 14)); // 2026-12-14 -> index 0
+    const ANCHOR_DATE = new Date(Date.UTC(2026, 11, 14));
 
     const MONTH_NAMES = [
       "Jänner", "Februar", "März", "April", "Mai", "Juni",
@@ -683,7 +641,8 @@
 
     let state = loadState();
     let currentYear = 2026;
-    let currentMonth = 11; // Dez
+    let currentMonth = 11;
+    let activeTab = "plan";
     let activeModalIso = null;
     let draftJdBlocks = [];
     let overviewRange = "2026";
@@ -741,6 +700,10 @@
       return blocks.map(b => `${String(b.start).padStart(2, "0")}-${String(b.end).padStart(2, "0")}`).join(", ");
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
     function renderCalendar() {
       const list = document.getElementById("calendarList");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -795,7 +758,7 @@
           <div class="grp-cell ${tMine}">${cycle.T}</div>
           <div class="grp-cell ${nMine}">${cycle.N}</div>
           <div class="entry-col">${badges.map(b => `<span class="badge ${b.cls}">${escapeHtml(b.txt)}</span>`).join("")}</div>
-          <div class="badge jd">${jdText ? `JD ${escapeHtml(jdText)}` : ""}</div>
+          <div>${jdText ? `<span class="badge jd">JD ${escapeHtml(jdText)}</span>` : ""}</div>
         `;
         row.addEventListener("click", () => openDayModal(iso));
         frag.appendChild(row);
@@ -808,8 +771,19 @@
       document.getElementById("monthOtBadge").textContent = `${mShort}: ${monthOt} h`;
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function applyTabUI() {
+      const isPlan = activeTab === "plan";
+      document.getElementById("planView").classList.toggle("hidden", !isPlan);
+      document.getElementById("overviewView").classList.toggle("hidden", isPlan);
+      const btn = document.getElementById("viewSwitchBtn");
+      btn.classList.toggle("is-overview", !isPlan);
+      document.getElementById("viewSwitchLabel").textContent = isPlan ? "Kalender" : "Übersicht";
+      if (!isPlan) renderOverview();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      applyTabUI();
     }
 
     function jumpToToday() {
@@ -827,15 +801,6 @@
           target.classList.add("pulse-highlight");
         }
       });
-    }
-
-    function switchTab(tab) {
-      const isPlan = tab === "plan";
-      document.getElementById("planView").classList.toggle("hidden", !isPlan);
-      document.getElementById("overviewView").classList.toggle("hidden", isPlan);
-      document.getElementById("tabPlanBtn").classList.toggle("active", isPlan);
-      document.getElementById("tabOverviewBtn").classList.toggle("active", !isPlan);
-      if (!isPlan) renderOverview();
     }
 
     function inRange(iso) {
@@ -865,12 +830,7 @@
           const h = Number(e.otHours || 0);
           totalOt += h;
           monthSums[mIdx] += h;
-          otRows.push({
-            iso,
-            hours: h,
-            type: e.otType || "RDE",
-            variant: e.steherVariant || ""
-          });
+          otRows.push({ iso, hours: h, type: e.otType || "RDE", variant: e.steherVariant || "" });
         }
         if (Array.isArray(e.jdBlocks)) {
           totalJd += e.jdBlocks.reduce((acc, b) => acc + jdHours(b), 0);
@@ -882,18 +842,13 @@
       document.getElementById("kpiCount").textContent = String(otRows.length);
 
       const maxVal = Math.max(1, ...monthSums);
-      const chart = document.getElementById("trendChart");
-      chart.innerHTML = monthSums.map((val, idx) => {
+      document.getElementById("trendChart").innerHTML = monthSums.map((val, idx) => {
         const pct = Math.max(4, Math.round((val / maxVal) * 100));
         return `<div class="bar-col"><div class="bar-fill" style="height:${pct}%" title="${val} h"></div><div class="bar-lbl">${MONTH_NAMES[idx].slice(0,2)}</div></div>`;
       }).join("");
 
       const sortMode = document.getElementById("sortOtSelect").value;
-      otRows.sort((a, b) => {
-        if (sortMode === "asc") return a.iso.localeCompare(b.iso);
-        if (sortMode === "hours-desc") return b.hours - a.hours;
-        return b.iso.localeCompare(a.iso);
-      });
+      otRows.sort((a, b) => sortMode === "asc" ? a.iso.localeCompare(b.iso) : sortMode === "hours-desc" ? b.hours - a.hours : b.iso.localeCompare(a.iso));
 
       const list = document.getElementById("otProtocolList");
       if (!otRows.length) {
@@ -960,13 +915,7 @@
       const wdShift = state.group === "WD" ? document.getElementById("wdShiftSelect").value : "";
       const jdBlocks = state.group === "WD" ? [...draftJdBlocks] : [];
 
-      const record = {
-        category: cat,
-        note,
-        wdShift,
-        jdBlocks
-      };
-
+      const record = { category: cat, note, wdShift, jdBlocks };
       if (cat === "ot") {
         record.otType = document.getElementById("otTypeSelect").value;
         record.otHours = Number(document.getElementById("otHoursInput").value || 0);
@@ -1003,15 +952,15 @@
       activeModalIso = null;
     }
 
-    // Event bindings
     document.getElementById("groupSelect").addEventListener("change", e => {
       state.group = e.target.value;
       saveState();
       renderCalendar();
     });
     document.getElementById("todayBtn").addEventListener("click", jumpToToday);
-    document.getElementById("tabPlanBtn").addEventListener("click", () => switchTab("plan"));
-    document.getElementById("tabOverviewBtn").addEventListener("click", () => switchTab("overview"));
+    document.getElementById("viewSwitchBtn").addEventListener("click", () => {
+      switchTab(activeTab === "plan" ? "overview" : "plan");
+    });
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
       currentMonth--;
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
@@ -1087,6 +1036,7 @@
       } catch (_) {}
     });
 
+    applyTabUI();
     renderCalendar();
   </script>
 </body>
