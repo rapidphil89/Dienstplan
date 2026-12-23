@@ -1,941 +1,2014 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dienstplan 6er-Radl</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            slatebg: '#0f172a',
-            slatecard: '#1e293b',
-            slateborder: '#334155',
-          }
-        }
+  <title>DIENSTPLAN</title>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-deep: #0d1322;
+      --bg-header: #0a1930;
+      --bg-card: #111a2c;
+      --bg-card-hover: #162238;
+      --border: #1e2d4a;
+      --border-light: #2a3e63;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.18);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.18);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 32px;
+    }
+
+    /* HEADER */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .shield-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.secondary {
+      background: #13233d;
+      border: 1px solid var(--border-light);
+      color: #dbeafe;
+    }
+
+    .pill-btn.secondary:hover {
+      background: #1b2f52;
+    }
+
+    select.pill-select {
+      padding-right: 28px;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      color: #ffffff;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-light);
+      background: #13233d;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: #1b2f52;
+      color: #fff;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .text-red { color: var(--red); }
+    .text-amber { color: var(--amber); }
+    .text-green { color: var(--green); }
+    .text-blue { color: #60a5fa; }
+    .text-white { color: #ffffff; }
+
+    /* SEARCH BAR */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px 11px 40px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* HORIZONTAL FILTER PILLS */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .filter-pill:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* SECTION HEADER & MONTH NAV */
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      padding: 3px;
+    }
+
+    .month-nav button {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--pill);
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-nav button:hover {
+      background: #1e2d4a;
+    }
+
+    .month-title {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 118px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .today-btn {
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: var(--red-soft);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .today-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+    }
+
+    /* SCHEDULE TABLE / LIST */
+    .schedule-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .schedule-head {
+      display: grid;
+      grid-template-columns: 64px 48px 48px 1fr;
+      background: #0a1426;
+      border-bottom: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 8px 0;
+    }
+
+    .schedule-head div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .schedule-head .head-entries {
+      justify-content: flex-start;
+      padding-left: 10px;
+    }
+
+    .schedule-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid rgba(30, 45, 74, 0.7);
+      background: transparent;
+      color: var(--text-main);
+      display: grid;
+      grid-template-columns: 64px 48px 48px 1fr;
+      align-items: stretch;
+      min-height: 50px;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.12s ease;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-row:hover {
+      background: rgba(37, 99, 235, 0.09);
+    }
+
+    .schedule-row.is-weekend {
+      background: rgba(30, 41, 59, 0.28);
+    }
+
+    .schedule-row.is-sunday {
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .schedule-row.is-today {
+      background: rgba(239, 68, 68, 0.13);
+    }
+
+    .col-date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      border-right: 1px solid rgba(30, 45, 74, 0.65);
+    }
+
+    .date-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 8px;
+      line-height: 1.1;
+    }
+
+    .is-today .date-pill {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    }
+
+    .date-num {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .date-day {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .is-sunday .date-day {
+      color: #fca5a5;
+    }
+
+    .is-today .date-day {
+      color: #fee2e2;
+    }
+
+    .col-shift {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(30, 45, 74, 0.65);
+      padding: 4px;
+    }
+
+    .shift-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .shift-badge.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .col-entries {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+
+    .entry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      border: 1px solid transparent;
+      max-width: 100%;
+    }
+
+    .chip-rde, .chip-vda, .chip-frei {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .chip-steher {
+      background: var(--orange-soft);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }
+
+    .chip-urlaub {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .chip-ausbildung {
+      background: var(--purple-soft);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #d8b4fe;
+    }
+
+    .chip-notiz {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+    }
+
+    .chip-wechsel {
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    /* OVERVIEW / ÜBERSICHT */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 10px 0;
+    }
+
+    .custom-range-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 138px;
+      padding-top: 18px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .chart-bar-val {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 11px;
+    }
+
+    .chart-bar-track {
+      width: 100%;
+      max-width: 24px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(30, 45, 74, 0.35);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: 5px 5px 0 0;
+      transition: height 0.25s ease;
+    }
+
+    .chart-bar-fill.has-val {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    }
+
+    .chart-lbl {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .type-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .type-breakdown {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
-  </script>
-  <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body {
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-      overscroll-behavior-y: none;
+
+    .type-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
-    /* Smooth custom scrollbar */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    .type-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .type-box-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ov-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ov-item {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-main);
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ov-item:hover {
+      border-color: var(--accent);
+      background: #132038;
+    }
+
+    .ov-item-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ov-item-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* MODAL */
     .modal-backdrop {
-      background-color: rgba(2, 6, 23, 0.78);
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
     }
-    .safe-bottom {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-light);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 600px) {
+      .modal-box {
+        border-radius: 18px;
+      }
+    }
+
+    .modal-head {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      color: #fff;
+    }
+
+    .modal-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #0a1426;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: #070b14;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .tab-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .select-card {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .select-card .sc-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .select-card .sc-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .select-card.active {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.2);
+      color: #fff;
+    }
+
+    .select-card.active-amber {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .select-card.active-orange {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .existing-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .del-btn {
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: var(--red-soft);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #1e293b;
+      border: 1px solid var(--border-light);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: var(--pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slatebg text-slate-100 antialiased">
+<body>
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-30 bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-    <div class="max-w-3xl mx-auto px-3 py-2.5 flex flex-col gap-2">
-      <!-- Top Row: Title + Group Switcher + Settings -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-md shadow-blue-900/40 shrink-0">
-            <svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <div class="truncate">
-            <h1 class="text-base font-bold leading-tight tracking-tight text-white">Dienstplan</h1>
-            <p class="text-[11px] text-slate-400 leading-none">6er-Radl • Polizei</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <!-- Group Selector -->
-          <div class="relative">
-            <select id="groupSelect" aria-label="Dienstgruppe wählen"
-              class="appearance-none bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs sm:text-sm font-semibold rounded-lg pl-2.5 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer transition">
-              <option value="A1">Gruppe A1</option>
-              <option value="A2">Gruppe A2</option>
-              <option value="B1">Gruppe B1</option>
-              <option value="B2">Gruppe B2</option>
-              <option value="C1">Gruppe C1</option>
-              <option value="C2" selected>Gruppe C2</option>
-              <option value="WD">Wechseldienst</option>
-            </select>
-            <svg class="w-3.5 h-3.5 text-slate-300 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </div>
-
-          <!-- Settings / Export Icon Button -->
-          <button id="openSettingsBtn" title="Export / Import & Einstellungen"
-            class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-          </button>
-        </div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="brand-title">DIENSTPLAN</h1>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+          <rect x="7" y="9" width="10" height="6" rx="1" fill="#ef4444"/>
+          <rect x="7" y="11" width="10" height="2" fill="#ffffff"/>
+        </svg>
       </div>
 
-      <!-- Month Navigation Row -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-lg p-0.5">
-          <button id="prevMonthBtn" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition" aria-label="Vorheriger Monat">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <span id="monthLabel" class="px-2.5 text-sm font-bold text-white min-w-[120px] text-center">Dezember 2026</span>
-          <button id="nextMonthBtn" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition" aria-label="Nächster Monat">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
+      <div class="header-actions">
+        <div class="pill-select-wrap">
+          <select id="groupSelect" class="pill-btn pill-select" aria-label="Dienstgruppe wählen">
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2" selected>C2</option>
+            <option value="WD">Wechseldienst</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
         </div>
 
-        <button id="todayBtn" class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 hover:text-red-200 text-xs font-semibold transition">
-          Heute
+        <button id="toggleViewBtn" class="pill-btn" type="button">
+          <span id="toggleViewText">Übersicht</span>
         </button>
-      </div>
-    </div>
 
-    <!-- Table Column Header -->
-    <div class="max-w-3xl mx-auto px-2 sm:px-3">
-      <div class="grid grid-cols-[58px_46px_46px_1fr] sm:grid-cols-[68px_54px_54px_1fr] text-[11px] font-bold uppercase tracking-wider text-slate-400 py-1.5 border-t border-slate-800/80">
-        <div class="pl-1.5">Datum</div>
-        <div class="text-center border-l border-slate-800">T</div>
-        <div class="text-center border-l border-slate-800">N</div>
-        <div class="pl-2.5 border-l border-slate-800">Einträge / Notizen</div>
+        <button id="openSettingsBtn" class="icon-btn" type="button" title="Backup, Export & Import">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN SCHEDULE LIST -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-2 sm:px-3 pb-24">
-    <div id="scheduleContainer" class="divide-y divide-slate-800/80 border-x border-b border-slate-800 rounded-b-xl overflow-hidden bg-slate-900/40">
-      <!-- Rows injected by JS -->
-    </div>
+  <main class="container">
+
+    <!-- ==================== VIEW 1: DIENSTPLAN ==================== -->
+    <section id="viewPlan">
+      <!-- 3 KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div id="kpiGroupOrToday" class="kpi-value text-red">T / C</div>
+          <div id="kpiGroupLabel" class="kpi-label">Heute (Gruppe C2)</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiMonthOT" class="kpi-value text-amber">0 h</div>
+          <div id="kpiMonthOTLabel" class="kpi-label">Überstd. Monat</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiTotalOT" class="kpi-value text-white">0 h</div>
+          <div class="kpi-label">Überstd. Gesamt</div>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/>
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="planSearch" class="search-input" type="search" placeholder="Tag, Notiz, RDE, VDA, Steher oder Ausbildung suchen…" />
+      </div>
+
+      <!-- FILTER PILLS -->
+      <div class="filter-row" id="planFilterRow">
+        <button class="filter-pill active" data-filter="all">Alle Tage</button>
+        <button class="filter-pill" data-filter="overtime">⚡ Nur Überstunden</button>
+        <button class="filter-pill" data-filter="urlaub">🌴 Urlaub</button>
+        <button class="filter-pill" data-filter="notes">📝 Notizen / Ausbildung</button>
+      </div>
+
+      <!-- MONTH NAV -->
+      <div class="section-bar">
+        <div class="month-nav">
+          <button id="prevMonthBtn" type="button" aria-label="Vorheriger Monat">‹</button>
+          <span id="monthLabel" class="month-title">Dezember 2026</span>
+          <button id="nextMonthBtn" type="button" aria-label="Nächster Monat">›</button>
+        </div>
+        <button id="todayBtn" class="today-btn" type="button">Heute (23.12.)</button>
+      </div>
+
+      <!-- SCHEDULE LIST -->
+      <div class="schedule-card">
+        <div class="schedule-head">
+          <div>Datum</div>
+          <div>T</div>
+          <div>N</div>
+          <div class="head-entries">Einträge / Notizen</div>
+        </div>
+        <div id="scheduleBody"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ÜBERSICHT ==================== -->
+    <section id="viewOverview" class="hidden">
+      <!-- RANGE PILLS -->
+      <div class="filter-row" id="ovRangeRow" style="margin-bottom: 8px;">
+        <button class="filter-pill active" data-range="2026">Dieses Jahr (2026)</button>
+        <button class="filter-pill" data-range="2027">2027</button>
+        <button class="filter-pill" data-range="all">Gesamt</button>
+        <button class="filter-pill" data-range="custom">Eigener Zeitraum</button>
+      </div>
+
+      <div id="ovCustomRangeBox" class="panel-card hidden" style="padding: 10px 12px;">
+        <div class="custom-range-box" style="margin-top:0;">
+          <div>
+            <label class="form-label" for="ovFromDate">Von</label>
+            <input id="ovFromDate" class="form-input" type="date" />
+          </div>
+          <div>
+            <label class="form-label" for="ovToDate">Bis</label>
+            <input id="ovToDate" class="form-input" type="date" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 KPI CARDS OVERVIEW -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div id="ovTotalHours" class="kpi-value text-white">0 h</div>
+          <div class="kpi-label">Gesamt im Zeitraum</div>
+        </div>
+        <div class="kpi-card">
+          <div id="ovCount" class="kpi-value text-amber">0</div>
+          <div class="kpi-label">Einsätze / Tage</div>
+        </div>
+        <div class="kpi-card">
+          <div id="ovTrend" class="kpi-value text-green">—</div>
+          <div id="ovTrendLabel" class="kpi-label">Tendenz Vormonat</div>
+        </div>
+      </div>
+
+      <!-- MONTHLY TREND BAR CHART -->
+      <div class="panel-card">
+        <h2 id="ovChartTitle" class="panel-title">Monatliche Überstunden (2026)</h2>
+        <div id="ovChart" class="chart-wrap"></div>
+      </div>
+
+      <!-- TYPE BREAKDOWN -->
+      <div class="panel-card">
+        <h2 class="panel-title">Aufschlüsselung nach Typ</h2>
+        <div class="type-breakdown">
+          <div class="type-box">
+            <span class="type-box-label">RDE</span>
+            <span id="typeRDE" class="type-box-val text-amber">0 h</span>
+          </div>
+          <div class="type-box">
+            <span class="type-box-label">VDA</span>
+            <span id="typeVDA" class="type-box-val text-amber">0 h</span>
+          </div>
+          <div class="type-box">
+            <span class="type-box-label">Steher</span>
+            <span id="typeSTEHER" class="type-box-val" style="color: var(--orange);">0 h</span>
+          </div>
+          <div class="type-box">
+            <span class="type-box-label">Frei wählbar</span>
+            <span id="typeFREI" class="type-box-val text-blue">0 h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SORT & DETAILED LIST -->
+      <div class="section-bar">
+        <span id="ovListCount" class="section-label">ÜBERSTUNDEN (0)</span>
+        <select id="ovSortSelect" class="form-select" style="width:auto; padding: 6px 10px; font-size: 12px; border-radius: 999px;">
+          <option value="newest">Neueste zuerst</option>
+          <option value="oldest">Älteste zuerst</option>
+          <option value="most">Meiste Stunden</option>
+        </select>
+      </div>
+      <div id="ovList" class="ov-list"></div>
+    </section>
+
   </main>
 
-  <!-- STICKY BOTTOM SUMMARY FOOTER -->
-  <footer class="fixed bottom-0 inset-x-0 z-20 bg-[#0f172a]/95 backdrop-blur-md border-t border-slate-800 safe-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
-    <div class="max-w-3xl mx-auto px-3 pt-2.5 grid grid-cols-4 gap-2 text-center">
-      <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg py-1.5 px-1">
-        <div class="text-[10px] uppercase tracking-wide text-amber-400 font-semibold">Überstd.</div>
-        <div id="sumOvertime" class="text-sm font-bold text-white">0 h</div>
-      </div>
-      <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg py-1.5 px-1">
-        <div class="text-[10px] uppercase tracking-wide text-orange-400 font-semibold">Steher</div>
-        <div id="sumSteher" class="text-sm font-bold text-white">0×</div>
-      </div>
-      <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg py-1.5 px-1">
-        <div class="text-[10px] uppercase tracking-wide text-emerald-400 font-semibold">Urlaub</div>
-        <div id="sumUrlaub" class="text-sm font-bold text-white">0 T</div>
-      </div>
-      <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg py-1.5 px-1">
-        <div class="text-[10px] uppercase tracking-wide text-purple-400 font-semibold">Ausbild.</div>
-        <div id="sumAusbildung" class="text-sm font-bold text-white">0 T</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- INTERACTIVE DAY MODAL -->
-  <div id="dayModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-slate-900 border border-slate-700 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-800/60">
+  <!-- ==================== DAY EDIT MODAL ==================== -->
+  <div id="dayModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
         <div>
-          <h2 id="modalDateTitle" class="text-base font-bold text-white">Mi, 23. Dezember 2026</h2>
-          <p id="modalShiftSubtitle" class="text-xs text-slate-400 mt-0.5">Tag: C • Nacht: A1</p>
+          <h2 id="modalDateTitle" class="modal-title">Mi, 23. Dezember 2026</h2>
+          <p id="modalShiftSubtitle" class="modal-subtitle">T: C • N: A1</p>
         </div>
-        <button id="closeDayModal" class="p-1.5 rounded-lg bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button id="closeDayModal" class="icon-btn" type="button">✕</button>
       </div>
 
-      <!-- Modal Scrollable Body -->
-      <div class="p-4 overflow-y-auto space-y-4 flex-1">
-        <!-- Existing Entries on this day -->
-        <div id="existingEntriesWrapper" class="hidden space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Vorhandene Einträge</div>
-          <div id="existingEntriesList" class="space-y-1.5"></div>
+      <div class="modal-body">
+        <!-- Existing entries -->
+        <div id="existingWrap" class="hidden">
+          <div class="form-label">Vorhandene Einträge</div>
+          <div id="existingList" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
 
         <!-- Category Tabs -->
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Neuen Eintrag hinzufügen</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="tabButtons">
-            <button data-tab="overtime" class="tab-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition bg-amber-500/20 border-amber-500 text-amber-300">
-              Überstunden
+          <div class="form-label">Kategorie hinzufügen</div>
+          <div class="tab-grid" id="modalTabs">
+            <button type="button" class="select-card active-amber" data-tab="overtime">
+              <div class="sc-title">Überstunden</div>
             </button>
-            <button data-tab="urlaub" class="tab-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700">
-              Urlaub
+            <button type="button" class="select-card" data-tab="urlaub">
+              <div class="sc-title">Urlaub</div>
             </button>
-            <button data-tab="notiz" class="tab-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700">
-              Ausbild. / Notiz
+            <button type="button" class="select-card" data-tab="ausbildung">
+              <div class="sc-title">Ausbildung</div>
             </button>
-            <button data-tab="wechsel" class="tab-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700">
-              Wechseldienst
+            <button type="button" class="select-card" data-tab="notiz">
+              <div class="sc-title">Notiz</div>
             </button>
           </div>
         </div>
 
-        <!-- TAB: ÜBERSTUNDEN -->
-        <div id="tab-overtime" class="tab-panel space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <button data-ot="RDE" class="ot-type-btn p-2.5 rounded-xl border text-left transition bg-amber-500/15 border-amber-500 text-white">
-              <div class="text-xs font-bold text-amber-300">1. RDE</div>
-              <div class="text-[11px] text-slate-400">Nach dem Dienst</div>
+        <!-- Wechseldienst Regeldienst (shown when WD is selected) -->
+        <div id="wdBox" class="panel-card hidden" style="margin-bottom:0; padding:11px;">
+          <div class="form-label" style="color:var(--sky);">Wechseldienst – Regeldienst eintragen</div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <button type="button" class="select-card wd-opt" data-wd="12h Tag (07–19)">
+              <div class="sc-title">12h Tag</div><div class="sc-sub">07:00–19:00</div>
             </button>
-            <button data-ot="VDA" class="ot-type-btn p-2.5 rounded-xl border text-left transition bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600">
-              <div class="text-xs font-bold text-amber-300">2. VDA</div>
-              <div class="text-[11px] text-slate-400">Vor Dienstantritt</div>
+            <button type="button" class="select-card wd-opt" data-wd="12h Nacht (19–07)">
+              <div class="sc-title">12h Nacht</div><div class="sc-sub">19:00–07:00</div>
             </button>
-            <button data-ot="STEHER" class="ot-type-btn p-2.5 rounded-xl border text-left transition bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600">
-              <div class="text-xs font-bold text-orange-300">3. Steher</div>
-              <div class="text-[11px] text-slate-400">Parlament (12h)</div>
+            <button type="button" class="select-card wd-opt" data-wd="24h (07–07)">
+              <div class="sc-title">24h Dienst</div><div class="sc-sub">07:00–07:00</div>
             </button>
-            <button data-ot="FREI" class="ot-type-btn p-2.5 rounded-xl border text-left transition bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600">
-              <div class="text-xs font-bold text-amber-300">4. Frei wählbar</div>
-              <div class="text-[11px] text-slate-400">Eigene Überstd.</div>
+            <button type="button" class="select-card wd-opt" data-wd="24h (19–19)">
+              <div class="sc-title">24h Dienst</div><div class="sc-sub">19:00–19:00</div>
+            </button>
+          </div>
+          <button type="button" id="addWdShiftBtn" class="pill-btn secondary" style="width:100%; justify-content:center;">Regeldienst hinzufügen</button>
+        </div>
+
+        <!-- PANEL: OVERTIME -->
+        <div id="panel-overtime" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="grid-2">
+            <button type="button" class="select-card ot-opt active-amber" data-ot="RDE">
+              <div class="sc-title">RDE</div><div class="sc-sub">Nach dem Dienst</div>
+            </button>
+            <button type="button" class="select-card ot-opt" data-ot="VDA">
+              <div class="sc-title">VDA</div><div class="sc-sub">Vor Dienstantritt</div>
+            </button>
+            <button type="button" class="select-card ot-opt" data-ot="STEHER">
+              <div class="sc-title">Steher</div><div class="sc-sub">Parlament (12h)</div>
+            </button>
+            <button type="button" class="select-card ot-opt" data-ot="FREI">
+              <div class="sc-title">Frei wählbar</div><div class="sc-sub">Name & Stunden</div>
             </button>
           </div>
 
-          <!-- RDE / VDA Hours Control -->
-          <div id="otRdeVdaBox" class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="otHoursRange" class="text-xs font-semibold text-slate-300">Stunden (Standard: 12h)</label>
-              <span id="otHoursVal" class="text-sm font-bold text-amber-400">12 Std.</span>
+          <div id="otRdeVdaBox" class="panel-card" style="margin-bottom:0; padding:11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="form-label" style="margin:0;">Stunden (1–12h)</span>
+              <strong id="otHoursLabel" class="text-amber">12 h</strong>
             </div>
-            <input id="otHoursRange" type="range" min="1" max="12" value="12" class="w-full accent-amber-500 cursor-pointer" />
-            <div class="flex justify-between text-[10px] text-slate-500 font-medium">
-              <span>1h</span><span>4h</span><span>6h</span><span>8h</span><span>10h</span><span>12h</span>
+            <input id="otHoursRange" type="range" min="1" max="12" value="12" />
+          </div>
+
+          <div id="otSteherBox" class="panel-card hidden" style="margin-bottom:0; padding:11px; display:flex; flex-direction:column; gap:10px;">
+            <div class="grid-2">
+              <button type="button" class="select-card steher-shift active-orange" data-shift="Tag">
+                <div class="sc-title">☀️ Tag</div>
+              </button>
+              <button type="button" class="select-card steher-shift" data-shift="Nacht">
+                <div class="sc-title">🌙 Nacht</div>
+              </button>
+            </div>
+            <div class="grid-2">
+              <button type="button" class="select-card steher-nr active-orange" data-nr="1">
+                <div class="sc-title">1. Nr.</div>
+                <div id="steherNr1Text" class="sc-sub">07–10 & 13–16 Uhr</div>
+              </button>
+              <button type="button" class="select-card steher-nr" data-nr="2">
+                <div class="sc-title">2. Nr.</div>
+                <div id="steherNr2Text" class="sc-sub">10–13 & 16–19 Uhr</div>
+              </button>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted);">Inkl. Journaldienst dazwischen → <strong>12h gesamt</strong>.</div>
+          </div>
+
+          <div id="otFreiBox" class="panel-card hidden" style="margin-bottom:0; padding:11px; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <label class="form-label" for="otFreiName">Bezeichnung</label>
+              <input id="otFreiName" class="form-input" type="text" placeholder="z. B. Demo, Einsatzdienst, Eskorte…" />
+            </div>
+            <div>
+              <label class="form-label" for="otFreiHours">Stunden</label>
+              <input id="otFreiHours" class="form-input" type="number" min="0.5" max="24" step="0.5" value="6" />
             </div>
           </div>
 
-          <!-- STEHER Box -->
-          <div id="otSteherBox" class="hidden bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-3">
-            <div>
-              <div class="text-xs font-semibold text-slate-300 mb-1.5">Steher-Zeitraum</div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-steher-shift="Tag" class="steher-shift-btn py-2 rounded-lg text-xs font-bold border bg-orange-500/20 border-orange-500 text-orange-200">☀️ Tag</button>
-                <button type="button" data-steher-shift="Nacht" class="steher-shift-btn py-2 rounded-lg text-xs font-bold border bg-slate-900 border-slate-700 text-slate-300">🌙 Nacht</button>
-              </div>
-            </div>
-            <div>
-              <div class="text-xs font-semibold text-slate-300 mb-1.5">Einteilung (inkl. Journaldienst = 12h)</div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-steher-nr="1" class="steher-nr-btn p-2 rounded-lg text-left border bg-orange-500/20 border-orange-500 text-orange-100">
-                  <div class="text-xs font-bold">1. Nr.</div>
-                  <div id="steherNr1Desc" class="text-[10px] text-slate-300">7–10 & 13–16 Uhr</div>
-                </button>
-                <button type="button" data-steher-nr="2" class="steher-nr-btn p-2 rounded-lg text-left border bg-slate-900 border-slate-700 text-slate-300">
-                  <div class="text-xs font-bold">2. Nr.</div>
-                  <div id="steherNr2Desc" class="text-[10px] text-slate-400">10–13 & 16–19 Uhr</div>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- FREI WÄHLBAR Box -->
-          <div id="otFreiBox" class="hidden bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Bezeichnung</label>
-              <input id="otFreiLabel" type="text" placeholder="z. B. Einsatzdienst, Demo, Eskorte..."
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Stunden</label>
-                <input id="otFreiHours" type="number" min="0.5" max="24" step="0.5" value="4"
-                  class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Uhrzeit (optional)</label>
-                <input id="otFreiTime" type="text" placeholder="z. B. 08:00–12:00"
-                  class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              </div>
-            </div>
+          <div>
+            <label class="form-label" for="otNote">Optionale Notiz</label>
+            <input id="otNote" class="form-input" type="text" placeholder="z. B. Bezirk, Einsatzgrund…" />
           </div>
         </div>
 
-        <!-- TAB: URLAUB -->
-        <div id="tab-urlaub" class="tab-panel hidden space-y-3">
-          <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-3">
-            <div class="text-xs text-slate-300">Wähle einen einzelnen Tag oder einen ganzen Urlaubszeitraum:</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-xs font-semibold text-emerald-400 mb-1">Von</label>
-                <input id="urlaubFrom" type="date" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-emerald-400 mb-1">Bis</label>
-                <input id="urlaubTo" type="date" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
+        <!-- PANEL: URLAUB -->
+        <div id="panel-urlaub" class="panel-card hidden" style="margin-bottom:0; padding:11px; display:flex; flex-direction:column; gap:10px;">
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="urlaubFrom">Von</label>
+              <input id="urlaubFrom" class="form-input" type="date" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Notiz (optional)</label>
-              <input id="urlaubNote" type="text" placeholder="z. B. Erholungsurlaub, Zeitausgleich..."
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label class="form-label" for="urlaubTo">Bis</label>
+              <input id="urlaubTo" class="form-input" type="date" />
             </div>
+          </div>
+          <div>
+            <label class="form-label" for="urlaubNote">Notiz (optional)</label>
+            <input id="urlaubNote" class="form-input" type="text" placeholder="z. B. Erholungsurlaub, Zeitausgleich…" />
           </div>
         </div>
 
-        <!-- TAB: AUSBILDUNG / NOTIZ -->
-        <div id="tab-notiz" class="tab-panel hidden space-y-3">
-          <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-3">
-            <div>
-              <div class="text-xs font-semibold text-slate-300 mb-1.5">Schnellauswahl</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="quick-note-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 text-xs font-semibold transition" data-label="Ausbildungstag" data-cat="ausbildung">Ausbildungstag</button>
-                <button type="button" class="quick-note-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 text-xs font-semibold transition" data-label="Verkehrserziehung" data-cat="notiz">Verkehrserziehung</button>
-                <button type="button" class="quick-note-btn px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 text-xs font-semibold transition" data-label="Schießtraining" data-cat="ausbildung">Schießtraining</button>
-                <button type="button" class="quick-note-btn px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 text-xs font-semibold transition" data-label="Einsatztraining" data-cat="ausbildung">Einsatztraining</button>
-                <button type="button" class="quick-note-btn px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 text-xs font-semibold transition" data-label="Ersatzruhezeit" data-cat="notiz">Ersatzruhezeit</button>
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Notiz / Eintrag</label>
-              <input id="noteText" type="text" placeholder="z. B. Verkehrserziehung VS Atzgersdorf..."
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
-            </div>
-            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-              <input id="noteIsAusbildung" type="checkbox" class="rounded accent-purple-500 w-4 h-4" />
-              <span>Als Ausbildungstag zählen</span>
-            </label>
+        <!-- PANEL: AUSBILDUNG -->
+        <div id="panel-ausbildung" class="panel-card hidden" style="margin-bottom:0; padding:11px; display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label class="form-label" for="ausbName">Bezeichnung</label>
+            <input id="ausbName" class="form-input" type="text" value="Ausbildungstag" placeholder="z. B. Schießtraining, Einsatztraining…" />
+          </div>
+          <div>
+            <label class="form-label" for="ausbHours">Stunden (optional)</label>
+            <input id="ausbHours" class="form-input" type="number" min="0" max="24" step="0.5" placeholder="z. B. 8" />
           </div>
         </div>
 
-        <!-- TAB: WECHSELDIENST -->
-        <div id="tab-wechsel" class="tab-panel hidden space-y-3">
-          <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 space-y-2.5">
-            <div class="text-xs font-semibold text-slate-300">Wechseldienst-Schicht eintragen</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-wd="12h Tag (07:00–19:00)" class="wd-btn p-2.5 rounded-xl border text-left transition bg-blue-500/20 border-blue-500 text-blue-100">
-                <div class="text-xs font-bold">12h Tag</div>
-                <div class="text-[11px] text-slate-300">07:00–19:00</div>
-              </button>
-              <button type="button" data-wd="12h Nacht (19:00–07:00)" class="wd-btn p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500">
-                <div class="text-xs font-bold">12h Nacht</div>
-                <div class="text-[11px] text-slate-400">19:00–07:00</div>
-              </button>
-              <button type="button" data-wd="24h (07:00–07:00)" class="wd-btn p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500">
-                <div class="text-xs font-bold">24h Dienst</div>
-                <div class="text-[11px] text-slate-400">07:00–07:00</div>
-              </button>
-              <button type="button" data-wd="24h (19:00–19:00)" class="wd-btn p-2.5 rounded-xl border text-left transition bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500">
-                <div class="text-xs font-bold">24h Dienst</div>
-                <div class="text-[11px] text-slate-400">19:00–19:00</div>
-              </button>
-            </div>
-            <p class="text-[11px] text-slate-400">Zusätzliche Überstunden kannst du einfach über den Tab „Überstunden“ für denselben Tag hinzufügen.</p>
+        <!-- PANEL: NOTIZ -->
+        <div id="panel-notiz" class="panel-card hidden" style="margin-bottom:0; padding:11px; display:flex; flex-direction:column; gap:10px;">
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" data-q="Verkehrserziehung">Verkehrserziehung</button>
+            <button type="button" class="quick-chip" data-q="Ersatzruhezeit">Ersatzruhezeit</button>
+            <button type="button" class="quick-chip" data-q="Sonderdienst">Sonderdienst</button>
+          </div>
+          <div>
+            <label class="form-label" for="noteText">Notiz / Sonderdienst</label>
+            <input id="noteText" class="form-input" type="text" placeholder="z. B. Verkehrserziehung…" />
           </div>
         </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="p-3 border-t border-slate-800 bg-slate-800/40 flex items-center justify-end gap-2">
-        <button id="cancelDayModal" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-sm font-semibold transition">
-          Abbrechen
-        </button>
-        <button id="saveEntryBtn" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-900/40 transition">
-          Speichern
-        </button>
+      <div class="modal-foot">
+        <button id="cancelDayModal" class="pill-btn secondary" type="button">Abbrechen</button>
+        <button id="saveEntryBtn" class="pill-btn" type="button">Speichern</button>
       </div>
     </div>
   </div>
 
-  <!-- SETTINGS / EXPORT / IMPORT MODAL -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-800/60">
-        <h2 class="text-base font-bold text-white">Backup & Datenübertragung</h2>
-        <button id="closeSettingsModal" class="p-1.5 rounded-lg bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Backup & Daten</h2>
+          <p class="modal-subtitle">Export / Import als JSON-Datei</p>
+        </div>
+        <button id="closeSettingsModal" class="icon-btn" type="button">✕</button>
       </div>
-      <div class="p-4 space-y-3">
-        <p class="text-xs text-slate-400">Alle deine Einträge (Überstunden, Steher, Urlaub, Notizen) werden lokal auf deinem Gerät gespeichert. Hier kannst du sie als JSON-Datei sichern oder auf ein anderes Gerät übertragen.</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="exportJsonBtn" class="px-3 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-bold transition">
-            ⬇ JSON Exportieren
-          </button>
-          <label class="px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center cursor-pointer transition">
-            ⬆ JSON Importieren
-            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">
+          Alle Einträge werden automatisch lokal auf deinem Gerät gespeichert. Mit Export/Import kannst du sie jederzeit sichern oder übertragen.
+        </p>
+        <div class="grid-2">
+          <button id="exportBtn" class="pill-btn" type="button" style="justify-content:center;">⬇ JSON Export</button>
+          <label class="pill-btn secondary" style="justify-content:center; cursor:pointer;">
+            ⬆ JSON Import
+            <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
-        <button id="resetDemoBtn" class="w-full px-3 py-2 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/30 text-red-300 text-xs font-semibold transition">
-          Auf Standard-Beispieldaten zurücksetzen
+        <button id="resetDemoBtn" class="pill-btn secondary" type="button" style="justify-content:center; border-color: rgba(239,68,68,0.4); color:#fca5a5;">
+          Auf Demo-Daten zurücksetzen
         </button>
-        <div id="settingsStatus" class="text-xs text-center text-emerald-400 hidden"></div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-slate-800 border border-slate-600 text-white text-xs font-semibold shadow-xl"></div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    // --- CONSTANTS & CONFIG ---
-    const STORAGE_KEY_ENTRIES = 'dienstplan_6er_entries_v1';
-    const STORAGE_KEY_GROUP = 'dienstplan_6er_group_v1';
+    (function () {
+      const STORAGE_ENTRIES = 'dienstplan_wien_entries_v2';
+      const STORAGE_GROUP = 'dienstplan_wien_group_v2';
 
-    const MONTH_NAMES = [
-      'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni',
-      'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
-    ];
-    const DAY_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-    const DAY_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+      const MONTHS = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const MONTHS_SHORT = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+      const DAYS_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      const DAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
-    // Accurate 6er-Radl cycle anchored to Mon 14 Dec 2026
-    // 0: 14 Dec (Mo) -> T: C, N: A2
-    // 1: 15 Dec (Di) -> T: B, N: C2
-    // 2: 16 Dec (Mi) -> T: A, N: B1
-    // 3: 17 Dec (Do) -> T: C, N: A1
-    // 4: 18 Dec (Fr) -> T: B, N: C1
-    // 5: 19 Dec (Sa) -> T: A, N: B2
-    const CYCLE_ANCHOR_UTC = Date.UTC(2026, 11, 14); // 14 Dec 2026
-    const BASE_CYCLE = [
-      { T: 'C', N: 'A2' },
-      { T: 'B', N: 'C2' },
-      { T: 'A', N: 'B1' },
-      { T: 'C', N: 'A1' },
-      { T: 'B', N: 'C1' },
-      { T: 'A', N: 'B2' }
-    ];
-    // Sunday sub-group rotation matching the user's screenshots (e.g., 20 Dec = C1, 27 Dec = B2, 3 Jan = A2, 10 Jan = C2, 17 Jan = B1)
-    const SUNDAY_ANCHOR_UTC = Date.UTC(2026, 11, 20); // 20 Dec 2026
-    const SUNDAY_TAG_LABELS = ['C1', 'B2', 'A2', 'C2', 'B1', 'A1'];
+      // Exaktes 6er-Radl ab 14.12.2026 (Mo)
+      const ANCHOR_UTC = Date.UTC(2026, 11, 14);
+      const CYCLE = [
+        { T: 'C', N: 'A2' }, // Mo 14.12.2026
+        { T: 'B', N: 'C2' }, // Di 15.12.2026
+        { T: 'A', N: 'B1' }, // Mi 16.12.2026
+        { T: 'C', N: 'A1' }, // Do 17.12.2026
+        { T: 'B', N: 'C1' }, // Fr 18.12.2026
+        { T: 'A', N: 'B2' }  // Sa 19.12.2026
+      ];
+      // Sonntags-Untergruppen ab 20.12.2026 (So: C1)
+      const SUNDAY_ANCHOR_UTC = Date.UTC(2026, 11, 20);
+      const SUNDAY_T = ['C1', 'B2', 'A2', 'C2', 'B1', 'A1'];
 
-    const DEFAULT_ENTRIES = {
-      '2026-12-26': [
-        {
-          id: 'demo-1',
-          type: 'overtime',
-          subType: 'STEHER',
-          label: '24 Steher - 2. Nr.',
-          detail: 'Tag 10–13 & 16–19 Uhr (inkl. Journaldienst)',
-          hours: 12
+      const TODAY_KEY = '2026-12-23';
+
+      const DEMO_ENTRIES = {
+        '2026-12-23': [
+          { id: 'd1', type: 'overtime', subType: 'RDE', label: '12h RDE', hours: 12, note: 'Regeldienstergänzung' }
+        ],
+        '2026-12-26': [
+          { id: 'd2', type: 'overtime', subType: 'STEHER', label: '12h Steher 2. Nr.', hours: 12, note: 'Tag 10–13 & 16–19 Uhr (Journaldienst)' }
+        ],
+        '2027-01-01': [
+          { id: 'd3', type: 'overtime', subType: 'STEHER', label: '12h Steher 1. Nr.', hours: 12, note: 'Nacht 19–22 & 01–04 Uhr (Journaldienst)' }
+        ]
+      };
+
+      let state = {
+        view: 'plan', // 'plan' | 'overview'
+        year: 2026,
+        month: 11, // Dezember 2026
+        group: localStorage.getItem(STORAGE_GROUP) || 'C2',
+        entries: loadEntries(),
+        planSearch: '',
+        planFilter: 'all',
+        ovRange: '2026', // '2026' | '2027' | 'all' | 'custom'
+        ovFrom: '2026-01-01',
+        ovTo: '2026-12-31',
+        ovSort: 'newest',
+        // Modal state
+        selectedKey: null,
+        modalTab: 'overtime',
+        otType: 'RDE',
+        steherShift: 'Tag',
+        steherNr: '1',
+        wdShift: '12h Tag (07–19)'
+      };
+
+      function loadEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ENTRIES);
+          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEMO_ENTRIES));
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEMO_ENTRIES));
         }
-      ],
-      '2027-01-01': [
-        {
-          id: 'demo-2',
-          type: 'overtime',
-          subType: 'STEHER',
-          label: '24er - 1. Nr. Steher',
-          detail: 'Nacht 19–22 & 1–4 Uhr (inkl. Journaldienst)',
-          hours: 12
-        }
-      ]
-    };
-
-    // --- STATE ---
-    let state = {
-      viewYear: 2026,
-      viewMonth: 11, // 0-indexed: 11 = December 2026
-      activeGroup: localStorage.getItem(STORAGE_KEY_GROUP) || 'C2',
-      entries: loadEntries(),
-      selectedDateKey: null,
-      activeTab: 'overtime',
-      otType: 'RDE',
-      steherShift: 'Tag',
-      steherNr: '1',
-      wdShift: '12h Tag (07:00–19:00)'
-    };
-
-    // --- HELPERS ---
-    function loadEntries() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_ENTRIES);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
-        return JSON.parse(raw);
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
-      }
-    }
-
-    function saveEntries() {
-      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(state.entries));
-    }
-
-    function toDateKey(year, month, day) {
-      return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    }
-
-    function getShiftForDate(year, month, day) {
-      const utc = Date.UTC(year, month, day);
-      const diffDays = Math.floor((utc - CYCLE_ANCHOR_UTC) / 86400000);
-      const idx = ((diffDays % 6) + 6) % 6;
-      const base = BASE_CYCLE[idx];
-      const dow = new Date(year, month, day).getDay(); // 0 = Sunday
-
-      let tagLabel = base.T;
-      if (dow === 0) {
-        const sunWeeks = Math.floor((utc - SUNDAY_ANCHOR_UTC) / (7 * 86400000));
-        const sunIdx = ((sunWeeks % SUNDAY_TAG_LABELS.length) + SUNDAY_TAG_LABELS.length) % SUNDAY_TAG_LABELS.length;
-        tagLabel = SUNDAY_TAG_LABELS[sunIdx];
       }
 
-      return { T: tagLabel, baseT: base.T, N: base.N, dow };
-    }
+      function saveEntries() {
+        localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(state.entries));
+      }
 
-    function isGroupOnShift(shiftLabel, selectedGroup) {
-      if (selectedGroup === 'WD') return false;
-      if (shiftLabel === selectedGroup) return true;
-      // If shiftLabel is a main letter (A, B, C), highlight both sub-groups (e.g. C1 & C2 match C)
-      if (shiftLabel.length === 1 && selectedGroup.startsWith(shiftLabel)) return true;
-      return false;
-    }
+      function toKey(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
 
-    function getTodayKey() {
-      const now = new Date();
-      return toDateKey(now.getFullYear(), now.getMonth(), now.getDate());
-    }
+      function formatDE(key) {
+        const [y, m, d] = key.split('-');
+        return `${d}.${m}.${y}`;
+      }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
+      function getShift(y, m, d) {
+        const utc = Date.UTC(y, m, d);
+        const diff = Math.floor((utc - ANCHOR_UTC) / 86400000);
+        const idx = ((diff % 6) + 6) % 6;
+        const base = CYCLE[idx];
+        const dow = new Date(y, m, d).getDay();
+        let tLabel = base.T;
+        if (dow === 0) {
+          const sunWeeks = Math.floor((utc - SUNDAY_ANCHOR_UTC) / (7 * 86400000));
+          tLabel = SUNDAY_T[((sunWeeks % 6) + 6) % 6];
+        }
+        return { T: tLabel, N: base.N, dow };
+      }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
+      function isGroupMatch(shiftLbl, group) {
+        if (group === 'WD') return false;
+        if (shiftLbl === group) return true;
+        if (shiftLbl.length === 1 && group.startsWith(shiftLbl)) return true;
+        return false;
+      }
 
-    // --- RENDER SCHEDULE ---
-    function render() {
-      document.getElementById('monthLabel').textContent = `${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
-      document.getElementById('groupSelect').value = state.activeGroup;
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
 
-      const container = document.getElementById('scheduleContainer');
-      container.innerHTML = '';
+      function fmtH(h) {
+        return (h % 1 === 0 ? h : h.toFixed(1).replace('.', ',')) + ' h';
+      }
 
-      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
-      const todayKey = getTodayKey();
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(showToast._id);
+        showToast._id = setTimeout(() => t.classList.add('hidden'), 2200);
+      }
 
-      let sumOT = 0, sumSteher = 0, sumUrlaub = 0, sumAusbild = 0;
+      // ---- RENDER PLAN ----
+      function renderPlan() {
+        document.getElementById('monthLabel').textContent = `${MONTHS[state.month]} ${state.year}`;
+        document.getElementById('groupSelect').value = state.group;
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = toDateKey(state.viewYear, state.viewMonth, d);
-        const shift = getShiftForDate(state.viewYear, state.viewMonth, d);
-        const isToday = key === todayKey;
-        const isWeekend = shift.dow === 0 || shift.dow === 6;
-        const isSunday = shift.dow === 0;
-        const dayEntries = state.entries[key] || [];
+        // KPI: Today shift for active group
+        const [ty, tm, td] = TODAY_KEY.split('-').map(Number);
+        const todayShift = getShift(ty, tm - 1, td);
+        let todayText = 'Frei';
+        if (state.group === 'WD') {
+          todayText = 'WD';
+        } else if (isGroupMatch(todayShift.T, state.group)) {
+          todayText = `T (${todayShift.T})`;
+        } else if (isGroupMatch(todayShift.N, state.group)) {
+          todayText = `N (${todayShift.N})`;
+        }
+        document.getElementById('kpiGroupOrToday').textContent = todayText;
+        document.getElementById('kpiGroupLabel').textContent = `Heute (${state.group === 'WD' ? 'Wechsel' : state.group})`;
 
-        // Accumulate monthly totals
-        dayEntries.forEach(entry => {
-          if (entry.type === 'overtime') {
-            sumOT += Number(entry.hours) || 0;
-            if (entry.subType === 'STEHER') sumSteher += 1;
-          } else if (entry.type === 'urlaub') {
-            sumUrlaub += 1;
-          } else if (entry.type === 'ausbildung') {
-            sumAusbild += 1;
+        // KPI: Total OT & Month OT
+        let totalOT = 0;
+        let monthOT = 0;
+        const monthPrefix = `${state.year}-${String(state.month + 1).padStart(2, '0')}-`;
+        Object.entries(state.entries).forEach(([k, arr]) => {
+          arr.forEach(e => {
+            if (e.type === 'overtime') {
+              const h = Number(e.hours) || 0;
+              totalOT += h;
+              if (k.startsWith(monthPrefix)) monthOT += h;
+            }
+          });
+        });
+        document.getElementById('kpiMonthOT').textContent = fmtH(monthOT);
+        document.getElementById('kpiMonthOTLabel').textContent = `Überstd. ${MONTHS_SHORT[state.month]}`;
+        document.getElementById('kpiTotalOT').textContent = fmtH(totalOT);
+
+        const body = document.getElementById('scheduleBody');
+        body.innerHTML = '';
+
+        const daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
+        const q = state.planSearch.trim().toLowerCase();
+        let shown = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = toKey(state.year, state.month, d);
+          const shift = getShift(state.year, state.month, d);
+          const entries = state.entries[key] || [];
+
+          // Filter pill
+          if (state.planFilter === 'overtime' && !entries.some(e => e.type === 'overtime')) continue;
+          if (state.planFilter === 'urlaub' && !entries.some(e => e.type === 'urlaub')) continue;
+          if (state.planFilter === 'notes' && !entries.some(e => e.type === 'notiz' || e.type === 'ausbildung')) continue;
+
+          // Search query
+          if (q) {
+            const hay = [
+              formatDE(key), DAYS_LONG[shift.dow], DAYS_SHORT[shift.dow],
+              shift.T, shift.N,
+              ...entries.map(e => `${e.label} ${e.subType || ''} ${e.note || ''}`)
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) continue;
           }
+
+          shown++;
+          const isToday = key === TODAY_KEY;
+          const isSun = shift.dow === 0;
+          const isSat = shift.dow === 6;
+
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = `schedule-row${isToday ? ' is-today' : isSun ? ' is-sunday' : isSat ? ' is-weekend' : ''}`;
+          row.addEventListener('click', () => openDayModal(key));
+
+          const tActive = isGroupMatch(shift.T, state.group);
+          const nActive = isGroupMatch(shift.N, state.group);
+
+          const chips = entries.map(e => {
+            let cls = 'chip-notiz';
+            if (e.type === 'overtime') cls = e.subType === 'STEHER' ? 'chip-steher' : 'chip-rde';
+            else if (e.type === 'urlaub') cls = 'chip-urlaub';
+            else if (e.type === 'ausbildung') cls = 'chip-ausbildung';
+            else if (e.type === 'wechsel') cls = 'chip-wechsel';
+            return `<span class="entry-chip ${cls}">${esc(e.label)}</span>`;
+          }).join('');
+
+          row.innerHTML = `
+            <div class="col-date">
+              <div class="date-pill">
+                <span class="date-num">${d}</span>
+                <span class="date-day">${DAYS_SHORT[shift.dow]}</span>
+              </div>
+            </div>
+            <div class="col-shift">
+              <span class="shift-badge${tActive ? ' active' : ''}">${shift.T}</span>
+            </div>
+            <div class="col-shift">
+              <span class="shift-badge${nActive ? ' active' : ''}">${shift.N}</span>
+            </div>
+            <div class="col-entries">${chips}</div>
+          `;
+          body.appendChild(row);
+        }
+
+        if (shown === 0) {
+          body.innerHTML = `<div class="empty-state">Keine Einträge für diesen Filter in ${MONTHS[state.month]} ${state.year}.</div>`;
+        }
+      }
+
+      // ---- RENDER OVERVIEW ----
+      function renderOverview() {
+        document.getElementById('ovCustomRangeBox').classList.toggle('hidden', state.ovRange !== 'custom');
+
+        const allOT = [];
+        Object.entries(state.entries).forEach(([key, arr]) => {
+          arr.forEach(e => {
+            if (e.type === 'overtime') {
+              allOT.push({ key, ...e, hours: Number(e.hours) || 0 });
+            }
+          });
         });
 
-        const tagActive = isGroupOnShift(shift.T, state.activeGroup);
-        const nachtActive = isGroupOnShift(shift.N, state.activeGroup);
+        const filtered = allOT.filter(item => {
+          if (state.ovRange === '2026') return item.key.startsWith('2026-');
+          if (state.ovRange === '2027') return item.key.startsWith('2027-');
+          if (state.ovRange === 'custom') return item.key >= state.ovFrom && item.key <= state.ovTo;
+          return true;
+        });
 
-        const rowBg = isToday
-          ? 'bg-red-950/25 hover:bg-red-950/35'
-          : isSunday
-            ? 'bg-rose-950/15 hover:bg-slate-800/70'
-            : isWeekend
-              ? 'bg-slate-800/35 hover:bg-slate-800/70'
-              : 'bg-slate-900/50 hover:bg-slate-800/60';
+        const totalH = filtered.reduce((s, x) => s + x.hours, 0);
+        document.getElementById('ovTotalHours').textContent = fmtH(totalH);
+        document.getElementById('ovCount').textContent = String(filtered.length);
 
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `w-full text-left grid grid-cols-[58px_46px_46px_1fr] sm:grid-cols-[68px_54px_54px_1fr] items-stretch min-h-[48px] transition cursor-pointer ${rowBg}`;
-        row.addEventListener('click', () => openDayModal(key, d, shift));
+        // Trend: compare latest month with previous month (inside current dataset)
+        const nowMonthKey = '2026-12';
+        const prevMonthKey = '2026-11';
+        let curMH = 0, prevMH = 0;
+        if (state.ovRange === '2027') {
+          curMH = allOT.filter(x => x.key.startsWith('2027-01')).reduce((s, x) => s + x.hours, 0);
+          prevMH = allOT.filter(x => x.key.startsWith('2026-12')).reduce((s, x) => s + x.hours, 0);
+          document.getElementById('ovTrendLabel').textContent = 'Jän vs. Dez 2026';
+        } else {
+          curMH = allOT.filter(x => x.key.startsWith(nowMonthKey)).reduce((s, x) => s + x.hours, 0);
+          prevMH = allOT.filter(x => x.key.startsWith(prevMonthKey)).reduce((s, x) => s + x.hours, 0);
+          document.getElementById('ovTrendLabel').textContent = 'Tendenz Vormonat';
+        }
+        const diff = curMH - prevMH;
+        const trendEl = document.getElementById('ovTrend');
+        if (diff > 0) {
+          trendEl.textContent = `▲ +${diff}h`;
+          trendEl.className = 'kpi-value text-green';
+        } else if (diff < 0) {
+          trendEl.textContent = `▼ ${diff}h`;
+          trendEl.className = 'kpi-value text-red';
+        } else {
+          trendEl.textContent = `0h`;
+          trendEl.className = 'kpi-value text-muted';
+        }
 
-        // Datum cell
-        const dateBadgeClass = isToday
-          ? 'bg-red-600 text-white rounded-md px-1.5 py-0.5 shadow-sm shadow-red-900/60'
-          : isSunday
-            ? 'text-rose-300'
-            : 'text-slate-100';
+        // Breakdown
+        const sums = { RDE: 0, VDA: 0, STEHER: 0, FREI: 0 };
+        filtered.forEach(x => {
+          const st = x.subType && sums[x.subType] !== undefined ? x.subType : 'FREI';
+          sums[st] += x.hours;
+        });
+        document.getElementById('typeRDE').textContent = fmtH(sums.RDE);
+        document.getElementById('typeVDA').textContent = fmtH(sums.VDA);
+        document.getElementById('typeSTEHER').textContent = fmtH(sums.STEHER);
+        document.getElementById('typeFREI').textContent = fmtH(sums.FREI);
 
-        const tagCellClass = tagActive
-          ? 'bg-blue-600 text-white font-bold shadow-inner'
-          : 'text-slate-300 font-semibold';
+        // Bar Chart (12 months for 2026, 2027 or selected year)
+        const chartYear = state.ovRange === '2027' ? '2027' : '2026';
+        document.getElementById('ovChartTitle').textContent = state.ovRange === 'all'
+          ? 'Monatliche Überstunden (alle Jahre nach Monat)'
+          : `Monatliche Überstunden (${chartYear})`;
 
-        const nachtCellClass = nachtActive
-          ? 'bg-blue-600 text-white font-bold shadow-inner'
-          : 'text-slate-300 font-semibold';
-
-        // Build chips
-        const chipsHtml = dayEntries.map(e => {
-          if (e.type === 'overtime') {
-            const isSteher = e.subType === 'STEHER';
-            const cls = isSteher
-              ? 'bg-orange-500/20 border-orange-500/50 text-orange-200'
-              : 'bg-amber-500/20 border-amber-500/50 text-amber-200';
-            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold leading-snug ${cls}">${escapeHtml(e.label)}</span>`;
-          }
-          if (e.type === 'urlaub') {
-            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-emerald-500/20 border-emerald-500/50 text-emerald-200 text-[11px] font-semibold leading-snug">${escapeHtml(e.label)}</span>`;
-          }
-          if (e.type === 'ausbildung') {
-            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-purple-500/20 border-purple-500/50 text-purple-200 text-[11px] font-semibold leading-snug">${escapeHtml(e.label)}</span>`;
-          }
-          if (e.type === 'wechsel') {
-            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-sky-500/20 border-sky-500/50 text-sky-200 text-[11px] font-semibold leading-snug">${escapeHtml(e.label)}</span>`;
-          }
-          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-slate-700/70 border-slate-600 text-slate-200 text-[11px] font-medium leading-snug">${escapeHtml(e.label)}</span>`;
+        const monthly = new Array(12).fill(0);
+        (state.ovRange === 'all' ? allOT : allOT.filter(x => x.key.startsWith(chartYear + '-'))).forEach(x => {
+          const mIdx = parseInt(x.key.split('-')[1], 10) - 1;
+          monthly[mIdx] += x.hours;
+        });
+        const maxVal = Math.max(12, ...monthly);
+        const chartEl = document.getElementById('ovChart');
+        chartEl.innerHTML = monthly.map((val, i) => {
+          const pct = Math.round((val / maxVal) * 100);
+          return `
+            <div class="chart-col">
+              <div class="chart-bar-val">${val > 0 ? val : ''}</div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill${val > 0 ? ' has-val' : ''}" style="height:${val > 0 ? Math.max(8, pct) : 0}%"></div>
+              </div>
+              <div class="chart-lbl">${MONTHS_SHORT[i]}</div>
+            </div>
+          `;
         }).join('');
 
-        row.innerHTML = `
-          <div class="flex items-center justify-center px-1 py-1.5">
-            <span class="inline-flex items-baseline gap-1 text-xs sm:text-sm font-bold ${dateBadgeClass}">
-              <span>${d}</span>
-              <span class="text-[10px] font-medium ${isToday ? 'text-red-100' : 'text-slate-400'}">${DAY_SHORT[shift.dow]}</span>
-            </span>
-          </div>
-          <div class="flex items-center justify-center border-l border-slate-800/90 text-xs sm:text-sm ${tagCellClass}">
-            ${shift.T}
-          </div>
-          <div class="flex items-center justify-center border-l border-slate-800/90 text-xs sm:text-sm ${nachtCellClass}">
-            ${shift.N}
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 border-l border-slate-800/90 min-w-0">
-            ${chipsHtml || '<span class="text-[11px] text-slate-600/0 group-hover:text-slate-500">+</span>'}
-          </div>
-        `;
-
-        container.appendChild(row);
-      }
-
-      document.getElementById('sumOvertime').textContent = `${sumOT % 1 === 0 ? sumOT : sumOT.toFixed(1)} h`;
-      document.getElementById('sumSteher').textContent = `${sumSteher}×`;
-      document.getElementById('sumUrlaub').textContent = `${sumUrlaub} T`;
-      document.getElementById('sumAusbildung').textContent = `${sumAusbild} T`;
-    }
-
-    // --- DAY MODAL LOGIC ---
-    function openDayModal(dateKey, dayNum, shift) {
-      state.selectedDateKey = dateKey;
-      document.getElementById('modalDateTitle').textContent = `${DAY_LONG[shift.dow]}, ${dayNum}. ${MONTH_NAMES[state.viewMonth]} ${state.viewYear}`;
-      document.getElementById('modalShiftSubtitle').textContent = `Tagdienst: ${shift.T} • Nachtdienst: ${shift.N}`;
-
-      // Default Urlaub range to clicked date
-      document.getElementById('urlaubFrom').value = dateKey;
-      document.getElementById('urlaubTo').value = dateKey;
-      document.getElementById('urlaubNote').value = '';
-      document.getElementById('noteText').value = '';
-      document.getElementById('noteIsAusbildung').checked = false;
-      document.getElementById('otFreiLabel').value = '';
-
-      // If Wechseldienst group selected, default to Wechseldienst tab
-      switchTab(state.activeGroup === 'WD' ? 'wechsel' : 'overtime');
-      renderExistingEntries(dateKey);
-
-      document.getElementById('dayModal').classList.remove('hidden');
-    }
-
-    function closeDayModal() {
-      document.getElementById('dayModal').classList.add('hidden');
-    }
-
-    function renderExistingEntries(dateKey) {
-      const list = state.entries[dateKey] || [];
-      const wrap = document.getElementById('existingEntriesWrapper');
-      const container = document.getElementById('existingEntriesList');
-      container.innerHTML = '';
-
-      if (list.length === 0) {
-        wrap.classList.add('hidden');
-        return;
-      }
-
-      wrap.classList.remove('hidden');
-      list.forEach(entry => {
-        const div = document.createElement('div');
-        div.className = 'flex items-center justify-between gap-2 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2';
-        div.innerHTML = `
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${escapeHtml(entry.label)}</div>
-            ${entry.detail ? `<div class="text-[11px] text-slate-400 truncate">${escapeHtml(entry.detail)}</div>` : ''}
-          </div>
-          <button type="button" class="delete-entry-btn p-1.5 rounded-md bg-red-500/15 hover:bg-red-500/30 text-red-300 shrink-0 transition" title="Löschen">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-          </button>
-        `;
-        div.querySelector('.delete-entry-btn').addEventListener('click', () => {
-          state.entries[dateKey] = (state.entries[dateKey] || []).filter(item => item.id !== entry.id);
-          if (state.entries[dateKey].length === 0) delete state.entries[dateKey];
-          saveEntries();
-          renderExistingEntries(dateKey);
-          render();
-          showToast('Eintrag gelöscht');
+        // Detailed List
+        const sorted = [...filtered].sort((a, b) => {
+          if (state.ovSort === 'oldest') return a.key.localeCompare(b.key);
+          if (state.ovSort === 'most') return b.hours - a.hours || b.key.localeCompare(a.key);
+          return b.key.localeCompare(a.key);
         });
-        container.appendChild(div);
-      });
-    }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-
-      const colors = {
-        overtime: 'bg-amber-500/20 border-amber-500 text-amber-300',
-        urlaub: 'bg-emerald-500/20 border-emerald-500 text-emerald-300',
-        notiz: 'bg-purple-500/20 border-purple-500 text-purple-300',
-        wechsel: 'bg-sky-500/20 border-sky-500 text-sky-300'
-      };
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const t = btn.dataset.tab;
-        btn.className = `tab-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition ${t === tab ? colors[t] : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}`;
-      });
-    }
-
-    function updateSteherUI() {
-      const isTag = state.steherShift === 'Tag';
-      document.getElementById('steherNr1Desc').textContent = isTag ? '7–10 & 13–16 Uhr' : '19–22 & 1–4 Uhr';
-      document.getElementById('steherNr2Desc').textContent = isTag ? '10–13 & 16–19 Uhr' : '22–1 & 4–7 Uhr';
-
-      document.querySelectorAll('.steher-shift-btn').forEach(btn => {
-        const active = btn.dataset.steherShift === state.steherShift;
-        btn.className = `steher-shift-btn py-2 rounded-lg text-xs font-bold border transition ${active ? 'bg-orange-500/20 border-orange-500 text-orange-200' : 'bg-slate-900 border-slate-700 text-slate-300'}`;
-      });
-      document.querySelectorAll('.steher-nr-btn').forEach(btn => {
-        const active = btn.dataset.steherNr === state.steherNr;
-        btn.className = `steher-nr-btn p-2 rounded-lg text-left border transition ${active ? 'bg-orange-500/20 border-orange-500 text-orange-100' : 'bg-slate-900 border-slate-700 text-slate-300'}`;
-      });
-    }
-
-    function addEntryToDate(dateKey, entry) {
-      if (!state.entries[dateKey]) state.entries[dateKey] = [];
-      state.entries[dateKey].push(entry);
-    }
-
-    function handleSave() {
-      const id = 'e-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-
-      if (state.activeTab === 'overtime') {
-        if (state.otType === 'RDE' || state.otType === 'VDA') {
-          const hrs = Number(document.getElementById('otHoursRange').value);
-          const desc = state.otType === 'RDE' ? 'Nach dem Dienst (RDE)' : 'Vor Dienstantritt (VDA)';
-          addEntryToDate(state.selectedDateKey, {
-            id, type: 'overtime', subType: state.otType,
-            label: `${state.otType} ${hrs}h`,
-            detail: desc,
-            hours: hrs
-          });
-        } else if (state.otType === 'STEHER') {
-          const times = state.steherShift === 'Tag'
-            ? (state.steherNr === '1' ? '7–10 & 13–16 Uhr' : '10–13 & 16–19 Uhr')
-            : (state.steherNr === '1' ? '19–22 & 1–4 Uhr' : '22–1 & 4–7 Uhr');
-          addEntryToDate(state.selectedDateKey, {
-            id, type: 'overtime', subType: 'STEHER',
-            label: `Steher ${state.steherShift} - ${state.steherNr}. Nr.`,
-            detail: `${times} (inkl. Journaldienst = 12h)`,
-            hours: 12
-          });
-        } else if (state.otType === 'FREI') {
-          const lbl = document.getElementById('otFreiLabel').value.trim() || 'Überstunden';
-          const hrs = Number(document.getElementById('otFreiHours').value) || 0;
-          const timeStr = document.getElementById('otFreiTime').value.trim();
-          addEntryToDate(state.selectedDateKey, {
-            id, type: 'overtime', subType: 'FREI',
-            label: `${lbl} (${hrs}h)`,
-            detail: timeStr || 'Frei wählbare Überstunden',
-            hours: hrs
-          });
+        document.getElementById('ovListCount').textContent = `ÜBERSTUNDEN (${sorted.length})`;
+        const listEl = document.getElementById('ovList');
+        if (sorted.length === 0) {
+          listEl.innerHTML = `<div class="panel-card empty-state">Keine Überstunden im gewählten Zeitraum.</div>`;
+          return;
         }
-      } else if (state.activeTab === 'urlaub') {
-        const fromStr = document.getElementById('urlaubFrom').value || state.selectedDateKey;
-        const toStr = document.getElementById('urlaubTo').value || fromStr;
-        const note = document.getElementById('urlaubNote').value.trim();
-        let start = new Date(fromStr + 'T12:00:00');
-        let end = new Date(toStr + 'T12:00:00');
-        if (end < start) [start, end] = [end, start];
-        let count = 0;
-        while (start <= end && count < 60) {
-          const k = toDateKey(start.getFullYear(), start.getMonth(), start.getDate());
-          addEntryToDate(k, {
-            id: id + '-' + count,
-            type: 'urlaub',
-            label: note ? `Urlaub: ${note}` : 'Urlaub',
-            detail: 'Urlaubstag'
-          });
-          start.setDate(start.getDate() + 1);
-          count++;
-        }
-      } else if (state.activeTab === 'notiz') {
-        const txt = document.getElementById('noteText').value.trim();
-        if (!txt) { showToast('Bitte eine Notiz eingeben'); return; }
-        const isAusb = document.getElementById('noteIsAusbildung').checked;
-        addEntryToDate(state.selectedDateKey, {
-          id,
-          type: isAusb ? 'ausbildung' : 'notiz',
-          label: txt,
-          detail: isAusb ? 'Ausbildungstag' : 'Notiz'
-        });
-      } else if (state.activeTab === 'wechsel') {
-        addEntryToDate(state.selectedDateKey, {
-          id,
-          type: 'wechsel',
-          label: `WD: ${state.wdShift}`,
-          detail: 'Wechseldienst-Schicht'
+        listEl.innerHTML = '';
+        sorted.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ov-item';
+          btn.addEventListener('click', () => openDayModal(item.key));
+          const badgeCls = item.subType === 'STEHER' ? 'chip-steher' : 'chip-rde';
+          btn.innerHTML = `
+            <div>
+              <div class="ov-item-main">${formatDE(item.key)} – ${esc(item.label)}</div>
+              ${item.note ? `<div class="ov-item-sub">${esc(item.note)}</div>` : ''}
+            </div>
+            <span class="entry-chip ${badgeCls}">${esc(item.subType || 'OT')}</span>
+          `;
+          listEl.appendChild(btn);
         });
       }
 
-      saveEntries();
-      render();
-      closeDayModal();
-      showToast('Gespeichert');
-    }
+      // ---- MODAL ----
+      function openDayModal(key) {
+        state.selectedKey = key;
+        const [y, m, d] = key.split('-').map(Number);
+        const shift = getShift(y, m - 1, d);
+        document.getElementById('modalDateTitle').textContent = `${DAYS_LONG[shift.dow]}, ${d}. ${MONTHS[m - 1]} ${y}`;
+        document.getElementById('modalShiftSubtitle').textContent = `Tagdienst (T): ${shift.T} • Nachtdienst (N): ${shift.N}`;
 
-    // --- EVENT LISTENERS ---
-    document.getElementById('groupSelect').addEventListener('change', e => {
-      state.activeGroup = e.target.value;
-      localStorage.setItem(STORAGE_KEY_GROUP, state.activeGroup);
-      render();
-    });
+        document.getElementById('urlaubFrom').value = key;
+        document.getElementById('urlaubTo').value = key;
+        document.getElementById('urlaubNote').value = '';
+        document.getElementById('otNote').value = '';
+        document.getElementById('otFreiName').value = '';
+        document.getElementById('noteText').value = '';
+        document.getElementById('ausbHours').value = '';
 
-    document.getElementById('prevMonthBtn').addEventListener('click', () => {
-      state.viewMonth--;
-      if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
-      render();
-    });
+        document.getElementById('wdBox').classList.toggle('hidden', state.group !== 'WD');
 
-    document.getElementById('nextMonthBtn').addEventListener('click', () => {
-      state.viewMonth++;
-      if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
-      render();
-    });
+        renderExisting();
+        setModalTab('overtime');
+        document.getElementById('dayModal').classList.remove('hidden');
+      }
 
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      const now = new Date();
-      state.viewYear = now.getFullYear();
-      state.viewMonth = now.getMonth();
-      render();
-    });
+      function closeDayModal() {
+        document.getElementById('dayModal').classList.add('hidden');
+      }
 
-    document.getElementById('closeDayModal').addEventListener('click', closeDayModal);
-    document.getElementById('cancelDayModal').addEventListener('click', closeDayModal);
-    document.getElementById('saveEntryBtn').addEventListener('click', handleSave);
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll('.ot-type-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.otType = btn.dataset.ot;
-        document.querySelectorAll('.ot-type-btn').forEach(b => {
-          const active = b.dataset.ot === state.otType;
-          b.className = `ot-type-btn p-2.5 rounded-xl border text-left transition ${active ? 'bg-amber-500/15 border-amber-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600'}`;
-        });
-        document.getElementById('otRdeVdaBox').classList.toggle('hidden', state.otType !== 'RDE' && state.otType !== 'VDA');
-        document.getElementById('otSteherBox').classList.toggle('hidden', state.otType !== 'STEHER');
-        document.getElementById('otFreiBox').classList.toggle('hidden', state.otType !== 'FREI');
-      });
-    });
-
-    document.getElementById('otHoursRange').addEventListener('input', e => {
-      document.getElementById('otHoursVal').textContent = `${e.target.value} Std.`;
-    });
-
-    document.querySelectorAll('.steher-shift-btn').forEach(btn => {
-      btn.addEventListener('click', () => { state.steherShift = btn.dataset.steherShift; updateSteherUI(); });
-    });
-    document.querySelectorAll('.steher-nr-btn').forEach(btn => {
-      btn.addEventListener('click', () => { state.steherNr = btn.dataset.steherNr; updateSteherUI(); });
-    });
-
-    document.querySelectorAll('.quick-note-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('noteText').value = btn.dataset.label;
-        document.getElementById('noteIsAusbildung').checked = btn.dataset.cat === 'ausbildung';
-      });
-    });
-
-    document.querySelectorAll('.wd-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.wdShift = btn.dataset.wd;
-        document.querySelectorAll('.wd-btn').forEach(b => {
-          const active = b.dataset.wd === state.wdShift;
-          b.className = `wd-btn p-2.5 rounded-xl border text-left transition ${active ? 'bg-blue-500/20 border-blue-500 text-blue-100' : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500'}`;
-        });
-      });
-    });
-
-    // Settings / Export / Import
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      document.getElementById('settingsStatus').classList.add('hidden');
-      document.getElementById('settingsModal').classList.remove('hidden');
-    });
-    document.getElementById('closeSettingsModal').addEventListener('click', () => {
-      document.getElementById('settingsModal').classList.add('hidden');
-    });
-
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const dataStr = JSON.stringify({ group: state.activeGroup, entries: state.entries }, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `dienstplan-6er-backup.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exportiert');
-    });
-
-    document.getElementById('importJsonInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed.entries && typeof parsed.entries === 'object') {
-            state.entries = parsed.entries;
-            if (parsed.group) {
-              state.activeGroup = parsed.group;
-              localStorage.setItem(STORAGE_KEY_GROUP, state.activeGroup);
-            }
+      function renderExisting() {
+        const list = state.entries[state.selectedKey] || [];
+        const wrap = document.getElementById('existingWrap');
+        const box = document.getElementById('existingList');
+        if (list.length === 0) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        box.innerHTML = '';
+        list.forEach(entry => {
+          const el = document.createElement('div');
+          el.className = 'existing-item';
+          el.innerHTML = `
+            <div>
+              <div style="font-size:12.5px; font-weight:700; color:#fff;">${esc(entry.label)}</div>
+              ${entry.note ? `<div style="font-size:11px; color:var(--text-muted);">${esc(entry.note)}</div>` : ''}
+            </div>
+            <button type="button" class="del-btn">Löschen</button>
+          `;
+          el.querySelector('.del-btn').addEventListener('click', () => {
+            state.entries[state.selectedKey] = (state.entries[state.selectedKey] || []).filter(x => x.id !== entry.id);
+            if (state.entries[state.selectedKey].length === 0) delete state.entries[state.selectedKey];
             saveEntries();
-            render();
-            const st = document.getElementById('settingsStatus');
-            st.textContent = 'Import erfolgreich abgeschlossen!';
-            st.classList.remove('hidden');
+            renderExisting();
+            renderAll();
+            showToast('Eintrag gelöscht');
+          });
+          box.appendChild(el);
+        });
+      }
+
+      function setModalTab(tab) {
+        state.modalTab = tab;
+        ['overtime', 'urlaub', 'ausbildung', 'notiz'].forEach(t => {
+          document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('#modalTabs .select-card').forEach(btn => {
+          btn.classList.remove('active', 'active-amber');
+          if (btn.dataset.tab === tab) {
+            btn.classList.add(tab === 'overtime' ? 'active-amber' : 'active');
           }
-        } catch (err) {
-          showToast('Fehler beim Lesen der JSON-Datei');
+        });
+      }
+
+      function updateSteherLabels() {
+        const isTag = state.steherShift === 'Tag';
+        document.getElementById('steherNr1Text').textContent = isTag ? '07–10 & 13–16 Uhr' : '19–22 & 01–04 Uhr';
+        document.getElementById('steherNr2Text').textContent = isTag ? '10–13 & 16–19 Uhr' : '22–01 & 04–07 Uhr';
+        document.querySelectorAll('.steher-shift').forEach(b => b.classList.toggle('active-orange', b.dataset.shift === state.steherShift));
+        document.querySelectorAll('.steher-nr').forEach(b => b.classList.toggle('active-orange', b.dataset.nr === state.steherNr));
+      }
+
+      function pushEntry(key, entry) {
+        if (!state.entries[key]) state.entries[key] = [];
+        state.entries[key].push(entry);
+      }
+
+      function handleSave() {
+        const id = 'e-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        const k = state.selectedKey;
+
+        if (state.modalTab === 'overtime') {
+          const note = document.getElementById('otNote').value.trim();
+          if (state.otType === 'RDE' || state.otType === 'VDA') {
+            const h = Number(document.getElementById('otHoursRange').value);
+            pushEntry(k, {
+              id, type: 'overtime', subType: state.otType,
+              label: `${h}h ${state.otType}`, hours: h,
+              note: note || (state.otType === 'RDE' ? 'Nach dem Dienst' : 'Vor Dienstantritt')
+            });
+          } else if (state.otType === 'STEHER') {
+            const tStr = state.steherShift === 'Tag'
+              ? (state.steherNr === '1' ? 'Tag 07–10 & 13–16 Uhr' : 'Tag 10–13 & 16–19 Uhr')
+              : (state.steherNr === '1' ? 'Nacht 19–22 & 01–04 Uhr' : 'Nacht 22–01 & 04–07 Uhr');
+            pushEntry(k, {
+              id, type: 'overtime', subType: 'STEHER',
+              label: `12h Steher ${state.steherNr}. Nr.`, hours: 12,
+              note: note || `${tStr} (inkl. Journaldienst)`
+            });
+          } else {
+            const nm = document.getElementById('otFreiName').value.trim() || 'Überstunden';
+            const h = Number(document.getElementById('otFreiHours').value) || 0;
+            pushEntry(k, {
+              id, type: 'overtime', subType: 'FREI',
+              label: `${h}h ${nm}`, hours: h,
+              note
+            });
+          }
+        } else if (state.modalTab === 'urlaub') {
+          const f = document.getElementById('urlaubFrom').value || k;
+          const t = document.getElementById('urlaubTo').value || f;
+          const note = document.getElementById('urlaubNote').value.trim();
+          let cur = new Date(f + 'T12:00:00');
+          let end = new Date(t + 'T12:00:00');
+          if (end < cur) [cur, end] = [end, cur];
+          let guard = 0;
+          while (cur <= end && guard < 60) {
+            const dk = toKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+            pushEntry(dk, { id: id + '-' + guard, type: 'urlaub', label: note ? `Urlaub: ${note}` : 'Urlaub', note });
+            cur.setDate(cur.getDate() + 1);
+            guard++;
+          }
+        } else if (state.modalTab === 'ausbildung') {
+          const nm = document.getElementById('ausbName').value.trim() || 'Ausbildungstag';
+          const h = document.getElementById('ausbHours').value;
+          pushEntry(k, { id, type: 'ausbildung', label: h ? `${nm} (${h}h)` : nm, note: 'Ausbildungstag' });
+        } else {
+          const txt = document.getElementById('noteText').value.trim();
+          if (!txt) { showToast('Bitte eine Notiz eingeben'); return; }
+          pushEntry(k, { id, type: 'notiz', label: txt, note: '' });
         }
-      };
-      reader.readAsText(file);
-    });
 
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      state.entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
-      saveEntries();
-      render();
-      document.getElementById('settingsModal').classList.add('hidden');
-      showToast('Beispieldaten wiederhergestellt');
-    });
+        saveEntries();
+        renderAll();
+        closeDayModal();
+        showToast('Gespeichert');
+      }
 
-    // Initial render
-    updateSteherUI();
-    render();
+      function renderAll() {
+        const isPlan = state.view === 'plan';
+        document.getElementById('viewPlan').classList.toggle('hidden', !isPlan);
+        document.getElementById('viewOverview').classList.toggle('hidden', isPlan);
+        document.getElementById('toggleViewText').textContent = isPlan ? 'Übersicht' : 'Dienstplan';
+        if (isPlan) renderPlan(); else renderOverview();
+      }
+
+      // ---- EVENT BINDINGS ----
+      document.getElementById('groupSelect').addEventListener('change', e => {
+        state.group = e.target.value;
+        localStorage.setItem(STORAGE_GROUP, state.group);
+        renderAll();
+      });
+
+      document.getElementById('toggleViewBtn').addEventListener('click', () => {
+        state.view = state.view === 'plan' ? 'overview' : 'plan';
+        renderAll();
+      });
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        state.month--;
+        if (state.month < 0) { state.month = 11; state.year--; }
+        renderPlan();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        state.month++;
+        if (state.month > 11) { state.month = 0; state.year++; }
+        renderPlan();
+      });
+
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        state.year = 2026;
+        state.month = 11;
+        renderPlan();
+      });
+
+      document.getElementById('planSearch').addEventListener('input', e => {
+        state.planSearch = e.target.value;
+        renderPlan();
+      });
+
+      document.querySelectorAll('#planFilterRow .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.planFilter = btn.dataset.filter;
+          document.querySelectorAll('#planFilterRow .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderPlan();
+        });
+      });
+
+      // Overview controls
+      document.querySelectorAll('#ovRangeRow .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ovRange = btn.dataset.range;
+          document.querySelectorAll('#ovRangeRow .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderOverview();
+        });
+      });
+
+      document.getElementById('ovFromDate').value = state.ovFrom;
+      document.getElementById('ovToDate').value = state.ovTo;
+      document.getElementById('ovFromDate').addEventListener('change', e => { state.ovFrom = e.target.value; renderOverview(); });
+      document.getElementById('ovToDate').addEventListener('change', e => { state.ovTo = e.target.value; renderOverview(); });
+      document.getElementById('ovSortSelect').addEventListener('change', e => { state.ovSort = e.target.value; renderOverview(); });
+
+      // Modal controls
+      document.getElementById('closeDayModal').addEventListener('click', closeDayModal);
+      document.getElementById('cancelDayModal').addEventListener('click', closeDayModal);
+      document.getElementById('saveEntryBtn').addEventListener('click', handleSave);
+
+      document.querySelectorAll('#modalTabs .select-card').forEach(btn => {
+        btn.addEventListener('click', () => setModalTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.ot-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.otType = btn.dataset.ot;
+          document.querySelectorAll('.ot-opt').forEach(b => b.classList.toggle('active-amber', b === btn));
+          document.getElementById('otRdeVdaBox').classList.toggle('hidden', state.otType !== 'RDE' && state.otType !== 'VDA');
+          document.getElementById('otSteherBox').classList.toggle('hidden', state.otType !== 'STEHER');
+          document.getElementById('otFreiBox').classList.toggle('hidden', state.otType !== 'FREI');
+        });
+      });
+
+      document.getElementById('otHoursRange').addEventListener('input', e => {
+        document.getElementById('otHoursLabel').textContent = `${e.target.value} h`;
+      });
+
+      document.querySelectorAll('.steher-shift').forEach(b => b.addEventListener('click', () => { state.steherShift = b.dataset.shift; updateSteherLabels(); }));
+      document.querySelectorAll('.steher-nr').forEach(b => b.addEventListener('click', () => { state.steherNr = b.dataset.nr; updateSteherLabels(); }));
+
+      document.querySelectorAll('.wd-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          state.wdShift = b.dataset.wd;
+          document.querySelectorAll('.wd-opt').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+      document.getElementById('addWdShiftBtn').addEventListener('click', () => {
+        pushEntry(state.selectedKey, { id: 'wd-' + Date.now(), type: 'wechsel', label: `WD: ${state.wdShift}`, note: 'Regeldienst' });
+        saveEntries();
+        renderExisting();
+        renderAll();
+        showToast('Regeldienst eingetragen');
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(c => {
+        c.addEventListener('click', () => { document.getElementById('noteText').value = c.dataset.q; });
+      });
+
+      // Settings / Export / Import
+      document.getElementById('openSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('hidden'));
+      document.getElementById('closeSettingsModal').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ group: state.group, entries: state.entries }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dienstplan-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON exportiert');
+      });
+
+      document.getElementById('importInput').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const p = JSON.parse(ev.target.result);
+            if (p.entries) {
+              state.entries = p.entries;
+              if (p.group) { state.group = p.group; localStorage.setItem(STORAGE_GROUP, state.group); }
+              saveEntries();
+              renderAll();
+              document.getElementById('settingsModal').classList.add('hidden');
+              showToast('Import erfolgreich');
+            }
+          } catch (err) {
+            showToast('Ungültige JSON-Datei');
+          }
+        };
+        r.readAsText(f);
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state.entries = JSON.parse(JSON.stringify(DEMO_ENTRIES));
+        saveEntries();
+        renderAll();
+        document.getElementById('settingsModal').classList.add('hidden');
+        showToast('Demo-Daten wiederhergestellt');
+      });
+
+      // Init
+      updateSteherLabels();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
