@@ -22,7 +22,7 @@
       --text-muted: #94a3b8;
       --accent: #2563eb;
       --amber: #f59e0b;
-      --today-bg: rgba(200, 16, 46, 0.18);
+      --today-bg: rgba(200, 16, 46, 0.22);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,7 +45,7 @@
       flex-direction: column;
       overflow: hidden;
       background: var(--bg-app);
-      padding-top: env(safe-area-inset-top);
+      padding-top: max(6px, env(safe-area-inset-top));
     }
 
     .top-stripe {
@@ -53,12 +53,13 @@
       background: var(--red-stripe);
       width: 100%;
       flex: 0 0 auto;
+      border-radius: 0 0 2px 2px;
     }
 
     header.app-header {
       background: linear-gradient(180deg, var(--bg-header) 0%, #081024 100%);
       border-bottom: 1px solid var(--border);
-      padding: 9px 12px 10px;
+      padding: 10px 12px 11px;
       flex: 0 0 auto;
       z-index: 20;
     }
@@ -71,36 +72,26 @@
       margin-bottom: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .brand-title {
       font-size: 22px;
       font-weight: 900;
       letter-spacing: 0.06em;
-      line-height: 1;
+      line-height: 1.05;
       text-transform: uppercase;
     }
 
-    .shield-icon {
-      width: 22px;
-      height: 25px;
-      flex: 0 0 auto;
-      display: block;
-    }
+    .shield-icon { width: 22px; height: 25px; flex: 0 0 auto; display: block; }
 
     .today-pill {
       appearance: none;
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(200, 16, 46, 0.24);
       color: #fecdd3;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -115,9 +106,7 @@
       gap: 7px;
       transition: grid-template-columns 0.18s ease;
     }
-    .header-controls.is-wd {
-      grid-template-columns: minmax(145px, 1.35fr) 1fr auto;
-    }
+    .header-controls.is-wd { grid-template-columns: minmax(145px, 1.35fr) 1fr auto; }
 
     select.ctrl-select {
       height: 34px;
@@ -169,13 +158,7 @@
       cursor: pointer;
     }
 
-    #planView {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
+    #planView { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 
     .month-bar {
       display: flex;
@@ -187,18 +170,11 @@
       gap: 8px;
       flex: 0 0 auto;
     }
-
     .month-label { font-size: 14px; font-weight: 700; text-align: center; flex: 1; }
-
     .nav-btn {
-      width: 32px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 16px;
-      cursor: pointer;
+      width: 32px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-size: 16px; cursor: pointer;
     }
 
     .table-head {
@@ -216,12 +192,7 @@
       flex: 0 0 auto;
     }
 
-    .cal-list {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .cal-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     .cal-row {
       display: grid;
@@ -234,7 +205,6 @@
       cursor: pointer;
       min-height: 46px;
     }
-
     .cal-row:nth-child(even) { background: var(--bg-row-alt); }
     .cal-row.is-weekend { background: rgba(30, 41, 59, 0.45); }
     .cal-row.is-today {
@@ -244,7 +214,7 @@
     .cal-row.pulse-highlight { animation: rowPulse 1.5s ease; }
 
     @keyframes rowPulse {
-      0% { background: rgba(239, 68, 68, 0.45); }
+      0% { background: rgba(239, 68, 68, 0.48); }
       100% { background: var(--today-bg); }
     }
 
@@ -252,253 +222,92 @@
     .day-dow { font-size: 11px; color: var(--text-muted); }
 
     .grp-cell {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 4px 0;
-      border-radius: 7px;
+      text-align: center; font-size: 12px; font-weight: 700;
+      color: var(--text-muted); padding: 4px 0; border-radius: 7px;
     }
-
     .grp-cell.mine {
-      background: var(--accent);
-      color: #fff;
+      background: var(--accent); color: #fff;
       box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.45);
     }
 
     .entry-col { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 
     .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-      border: 1px solid transparent;
+      font-size: 11px; font-weight: 700; padding: 2px 7px;
+      border-radius: 6px; white-space: nowrap; border: 1px solid transparent;
     }
     .badge.ot { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
-    .badge.vac { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .badge.vac { background: rgba(250, 204, 21, 0.18); color: #fde047; border-color: rgba(250, 204, 21, 0.45); }
     .badge.edu { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
     .badge.note { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
     .badge.jd {
-      background: rgba(168, 85, 247, 0.2);
-      color: #e9d5ff;
-      border-color: rgba(192, 132, 252, 0.45);
-      text-align: right;
+      background: rgba(168, 85, 247, 0.2); color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.45); text-align: right;
     }
 
     .bottom-bar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      background: rgba(8, 15, 32, 0.98);
-      border-top: 1px solid var(--border);
+      background: rgba(8, 15, 32, 0.98); border-top: 1px solid var(--border);
     }
-
     .search-input {
-      flex: 1;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text);
-      padding: 0 11px;
-      font-size: 13px;
-      outline: none;
+      flex: 1; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text); padding: 0 11px; font-size: 13px; outline: none;
     }
-
     .month-ot-badge {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      white-space: nowrap;
+      height: 36px; padding: 0 11px; border-radius: 10px;
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 800;
+      background: rgba(245, 158, 11, 0.16); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4); white-space: nowrap;
     }
 
-    .overview-wrap {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .card-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
+    .overview-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-box { background: var(--bg-row); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .kpi-val { font-size: 18px; font-weight: 800; color: #fbbf24; }
     .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
     .range-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .pill {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-row);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: 1px solid var(--border-strong); background: var(--bg-row); color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
     }
     .pill.active { background: var(--accent); border-color: transparent; color: #fff; }
-
-    .bar-chart {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      align-items: end;
-      gap: 5px;
-      height: 110px;
-      padding-top: 10px;
-    }
+    .bar-chart { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 5px; height: 110px; padding-top: 10px; }
     .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
     .bar-fill { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #60a5fa, #2563eb); min-height: 2px; }
     .bar-lbl { font-size: 10px; color: var(--text-muted); }
-
     .ot-list { display: flex; flex-direction: column; gap: 6px; }
-    .ot-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      font-size: 13px;
-    }
+    .ot-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--bg-row); border: 1px solid var(--border); font-size: 13px; }
 
-    /* Modal im Screenshot-Stil */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-
     .modal-sheet {
-      width: 100%;
-      max-width: 780px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: #10192e;
-      border-top: 1px solid var(--border-strong);
-      border-radius: 18px 18px 0 0;
-      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      width: 100%; max-width: 780px; max-height: 90dvh; overflow-y: auto;
+      background: #10192e; border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
     }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
     .modal-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
-
-    .section-lbl {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 12px 0 8px;
-    }
-
-    .tile-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .section-lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 12px 0 8px; }
+    .tile-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .tile-btn {
-      appearance: none;
-      text-align: left;
-      border-radius: 11px;
-      padding: 11px 12px;
-      background: #141f38;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.14s ease, background 0.14s ease;
+      appearance: none; text-align: left; border-radius: 11px; padding: 11px 12px;
+      background: #141f38; border: 1px solid var(--border-strong); color: var(--text); cursor: pointer;
     }
-    .tile-btn.active-amber {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: var(--amber);
-      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
-    }
-    .tile-btn.active-blue {
-      background: rgba(37, 99, 235, 0.22);
-      border-color: #60a5fa;
-    }
+    .tile-btn.active-amber { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35); }
     .tile-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
     .tile-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-    .sub-panel {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #0b1326;
-      border: 1px solid var(--border);
-    }
-
+    .sub-panel { margin-top: 10px; padding: 12px; border-radius: 12px; background: #0b1326; border: 1px solid var(--border); }
     .field { margin-top: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text);
-      padding: 9px 10px;
-      font-size: 14px;
-    }
-
+    .field input, .field select { width: 100%; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); padding: 9px 10px; font-size: 14px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .jd-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
     .modal-footer-right { display: flex; gap: 8px; }
-
     .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
     .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
     .hidden { display: none !important; }
@@ -518,7 +327,7 @@
           </svg>
           <div class="brand-title">DIENSTPLAN</div>
         </div>
-        <button id="todayBtn" class="today-pill" type="button">Heute 23.12.</button>
+        <button id="todayBtn" class="today-pill" type="button">Heute 24.12.</button>
       </div>
 
       <div id="headerControls" class="header-controls">
@@ -601,13 +410,13 @@
     </section>
   </div>
 
-  <!-- Day Edit Modal (Screenshot-Design) -->
+  <!-- Day Edit Modal -->
   <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <div id="modalDateTitle" style="font-size:18px;font-weight:800;">Mittwoch, 9. Dezember 2026</div>
-          <div id="modalCycleSub" class="modal-sub">Tagdienst: B • Nachtdienst: C2</div>
+          <div id="modalDateTitle" style="font-size:18px;font-weight:800;">Donnerstag, 24. Dezember 2026</div>
+          <div id="modalCycleSub" class="modal-sub">Tagdienst: B • Nachtdienst: C1</div>
         </div>
         <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Schließen">✕</button>
       </div>
@@ -618,7 +427,7 @@
           <div class="tile-title">Überstunden</div>
         </button>
         <button type="button" class="tile-btn" data-cat="vac">
-          <div class="tile-title">Urlaub</div>
+          <div class="tile-title">☀️ Urlaub</div>
         </button>
         <button type="button" class="tile-btn" data-cat="edu">
           <div class="tile-title">Ausbild. / Notiz</div>
@@ -680,16 +489,18 @@
 
       <div id="panelVac" class="sub-panel hidden">
         <div class="field" style="margin-top:0;">
-          <label>Urlaub bis (inklusive, Standard 1 Tag)</label>
+          <label>☀️ Urlaub bis (inklusive, Standard 1 Tag)</label>
           <input type="date" id="vacEndDate" />
         </div>
       </div>
 
       <div id="panelEdu" class="sub-panel hidden">
         <div class="field" style="margin-top:0;">
-          <label>Typ</label>
+          <label>Ausbildungsart</label>
           <select id="eduKindSelect">
-            <option value="Ausbildung">Ausbildungstag</option>
+            <option value="Ausbildungstag">Ausbildungstag</option>
+            <option value="Einsatztraining">Einsatztraining</option>
+            <option value="Schießtraining">Schießtraining</option>
             <option value="Notiz">Nur Notiz</option>
           </select>
         </div>
@@ -756,8 +567,15 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "dienstplan_6er_radl_v2";
-    const TODAY_ISO = "2026-12-23";
+    const STORAGE_KEY = "dienstplan_6er_radl_v3";
+
+    function getTodayIso() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    const TODAY_ISO = getTodayIso();
+    const [TODAY_Y, TODAY_M, TODAY_D] = TODAY_ISO.split("-").map(Number);
 
     const CYCLE_6 = [
       { T: "C",  N: "A2" },
@@ -777,8 +595,8 @@
     const DOW_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
     let state = loadState();
-    let currentYear = 2026;
-    let currentMonth = 11;
+    let currentYear = TODAY_Y;
+    let currentMonth = TODAY_M - 1;
     let activeTab = "plan";
     let activeModalIso = null;
 
@@ -787,7 +605,7 @@
     let draftPeriod = "Tag";
     let draftNr = "1. Nr.";
     let draftJdBlocks = [];
-    let overviewRange = "2026";
+    let overviewRange = String(TODAY_Y);
 
     function loadState() {
       try {
@@ -852,6 +670,7 @@
 
     function renderCalendar() {
       syncHeaderGroupWidth();
+      document.getElementById("todayBtn").textContent = `Heute ${String(TODAY_D).padStart(2, "0")}.${String(TODAY_M).padStart(2, "0")}.`;
       const list = document.getElementById("calendarList");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       document.getElementById("groupSelect").value = state.group;
@@ -879,14 +698,14 @@
             : `${entry.otHours || 12}h ${entry.otType || "RDE"}`;
           badges.push({ cls: "ot", txt: detail });
         }
-        if (entry.category === "vac") badges.push({ cls: "vac", txt: "Urlaub" });
-        if (entry.category === "edu") badges.push({ cls: "edu", txt: entry.eduKind || "Ausbildung" });
+        if (entry.category === "vac") badges.push({ cls: "vac", txt: "☀️ Urlaub" });
+        if (entry.category === "edu") badges.push({ cls: "edu", txt: entry.eduKind || "Ausbildungstag" });
         if (entry.note) badges.push({ cls: "note", txt: entry.note });
 
         const searchable = [
           iso, formatDeDate(iso), cycle.T, cycle.N,
           entry.wdShift || "", entry.otType || "", entry.steherPeriod || "",
-          entry.steherNr || "", entry.note || "", jdText
+          entry.steherNr || "", entry.eduKind || "", entry.note || "", jdText
         ].join(" ").toLowerCase();
 
         if (query && !searchable.includes(query)) continue;
@@ -924,7 +743,6 @@
       document.getElementById("overviewView").classList.toggle("hidden", isPlan);
       const btn = document.getElementById("viewSwitchBtn");
       btn.classList.toggle("is-overview", !isPlan);
-      // Zeigt immer das Ziel an, auf das gewechselt wird
       document.getElementById("viewSwitchLabel").textContent = isPlan ? "Übersicht" : "Kalender";
       if (!isPlan) renderOverview();
     }
@@ -934,10 +752,10 @@
       applyTabUI();
     }
 
-    function jumpToToday() {
+    function jumpToToday(pulse = true) {
       switchTab("plan");
-      currentYear = 2026;
-      currentMonth = 11;
+      currentYear = TODAY_Y;
+      currentMonth = TODAY_M - 1;
       document.getElementById("searchInput").value = "";
       renderCalendar();
       requestAnimationFrame(() => {
@@ -945,10 +763,12 @@
         const target = list.querySelector(`.cal-row[data-iso="${TODAY_ISO}"]`);
         if (target) {
           const offset = target.offsetTop - list.offsetTop - (list.clientHeight / 2) + (target.clientHeight / 2);
-          list.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
-          target.classList.remove("pulse-highlight");
-          void target.offsetWidth;
-          target.classList.add("pulse-highlight");
+          list.scrollTo({ top: Math.max(0, offset), behavior: pulse ? "smooth" : "auto" });
+          if (pulse) {
+            target.classList.remove("pulse-highlight");
+            void target.offsetWidth;
+            target.classList.add("pulse-highlight");
+          }
         }
       });
     }
@@ -1027,7 +847,6 @@
       document.getElementById("modalDateTitle").textContent = `${DOW_LONG[dt.getUTCDay()]}, ${dt.getUTCDate()}. ${MONTH_NAMES[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
       document.getElementById("modalCycleSub").textContent = `Tagdienst: ${cycle.T} • Nachtdienst: ${cycle.N}`;
 
-      // Standardmäßig RDE & Überstunden
       draftCat = e.category === "vac" || e.category === "edu" ? e.category : (e.wdShift ? "wd" : "ot");
       draftOtType = e.otType || "RDE";
       draftPeriod = e.steherPeriod || "Tag";
@@ -1036,7 +855,7 @@
 
       document.getElementById("otHoursInput").value = e.otHours ?? 12;
       document.getElementById("vacEndDate").value = e.vacEnd || iso;
-      document.getElementById("eduKindSelect").value = e.eduKind || "Ausbildung";
+      document.getElementById("eduKindSelect").value = e.eduKind || "Ausbildungstag";
       document.getElementById("wdShiftSelect").value = e.wdShift || "";
       document.getElementById("noteInput").value = e.note || "";
 
@@ -1046,29 +865,21 @@
     }
 
     function syncModalTiles() {
-      document.querySelectorAll("[data-cat]").forEach(btn => {
-        btn.classList.toggle("active-amber", btn.dataset.cat === draftCat);
-      });
+      document.querySelectorAll("[data-cat]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.cat === draftCat));
       document.getElementById("panelOt").classList.toggle("hidden", draftCat !== "ot");
       document.getElementById("panelVac").classList.toggle("hidden", draftCat !== "vac");
       document.getElementById("panelEdu").classList.toggle("hidden", draftCat !== "edu");
       document.getElementById("panelWd").classList.toggle("hidden", draftCat !== "wd");
 
-      document.querySelectorAll("[data-ottype]").forEach(btn => {
-        btn.classList.toggle("active-amber", btn.dataset.ottype === draftOtType);
-      });
+      document.querySelectorAll("[data-ottype]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.ottype === draftOtType));
       document.getElementById("steherPanel").classList.toggle("hidden", draftOtType !== "Steher");
 
-      document.querySelectorAll("[data-period]").forEach(btn => {
-        btn.classList.toggle("active-amber", btn.dataset.period === draftPeriod);
-      });
+      document.querySelectorAll("[data-period]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.period === draftPeriod));
       const isNight = draftPeriod === "Nacht";
       document.getElementById("nr1Sub").textContent = isNight ? "19–22 & 01–04 Uhr" : "7–10 & 13–16 Uhr";
       document.getElementById("nr2Sub").textContent = isNight ? "22–01 & 04–07 Uhr" : "10–13 & 16–19 Uhr";
 
-      document.querySelectorAll("[data-nr]").forEach(btn => {
-        btn.classList.toggle("active-amber", btn.dataset.nr === draftNr);
-      });
+      document.querySelectorAll("[data-nr]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.nr === draftNr));
     }
 
     function renderJdChips() {
@@ -1079,10 +890,7 @@
         </span>
       `).join("");
       wrap.querySelectorAll("[data-del-jd]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          draftJdBlocks.splice(Number(btn.dataset.delJd), 1);
-          renderJdChips();
-        });
+        btn.addEventListener("click", () => { draftJdBlocks.splice(Number(btn.dataset.delJd), 1); renderJdChips(); });
       });
     }
 
@@ -1091,22 +899,14 @@
       const existing = state.entries[activeModalIso] || {};
       const note = document.getElementById("noteInput").value.trim();
 
-      const record = {
-        ...existing,
-        note,
-        jdBlocks: draftJdBlocks.length ? [...draftJdBlocks] : (existing.jdBlocks || [])
-      };
+      const record = { ...existing, note, jdBlocks: draftJdBlocks.length ? [...draftJdBlocks] : (existing.jdBlocks || []) };
 
       if (draftCat === "ot") {
         record.category = "ot";
         record.otType = draftOtType;
         record.otHours = Number(document.getElementById("otHoursInput").value || 12);
-        if (draftOtType === "Steher") {
-          record.steherPeriod = draftPeriod;
-          record.steherNr = draftNr;
-        }
+        if (draftOtType === "Steher") { record.steherPeriod = draftPeriod; record.steherNr = draftNr; }
       } else if (draftCat === "vac") {
-        record.category = "vac";
         const vEnd = document.getElementById("vacEndDate").value;
         const startDt = parseIso(activeModalIso);
         const endDt = (vEnd && vEnd >= activeModalIso) ? parseIso(vEnd) : startDt;
@@ -1116,10 +916,7 @@
           state.entries[iso] = { ...(state.entries[iso] || {}), category: "vac", vacEnd: vEnd || activeModalIso, note };
           cursor.setUTCDate(cursor.getUTCDate() + 1);
         }
-        saveState();
-        closeDayModal();
-        renderCalendar();
-        return;
+        saveState(); closeDayModal(); renderCalendar(); return;
       } else if (draftCat === "edu") {
         record.category = "edu";
         record.eduKind = document.getElementById("eduKindSelect").value;
@@ -1129,85 +926,41 @@
       }
 
       state.entries[activeModalIso] = record;
-      saveState();
-      closeDayModal();
-      renderCalendar();
+      saveState(); closeDayModal(); renderCalendar();
     }
 
-    function closeDayModal() {
-      document.getElementById("dayModal").classList.remove("open");
-      activeModalIso = null;
-    }
+    function closeDayModal() { document.getElementById("dayModal").classList.remove("open"); activeModalIso = null; }
 
-    document.getElementById("groupSelect").addEventListener("change", e => {
-      state.group = e.target.value;
-      saveState();
-      renderCalendar();
-    });
-    document.getElementById("todayBtn").addEventListener("click", jumpToToday);
-    document.getElementById("viewSwitchBtn").addEventListener("click", () => {
-      switchTab(activeTab === "plan" ? "overview" : "plan");
-    });
-    document.getElementById("prevMonthBtn").addEventListener("click", () => {
-      currentMonth--;
-      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      renderCalendar();
-    });
-    document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      currentMonth++;
-      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      renderCalendar();
-    });
+    document.getElementById("groupSelect").addEventListener("change", e => { state.group = e.target.value; saveState(); renderCalendar(); });
+    document.getElementById("todayBtn").addEventListener("click", () => jumpToToday(true));
+    document.getElementById("viewSwitchBtn").addEventListener("click", () => switchTab(activeTab === "plan" ? "overview" : "plan"));
+    document.getElementById("prevMonthBtn").addEventListener("click", () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); });
+    document.getElementById("nextMonthBtn").addEventListener("click", () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); });
     document.getElementById("searchInput").addEventListener("input", renderCalendar);
 
-    document.querySelectorAll("[data-cat]").forEach(btn => {
-      btn.addEventListener("click", () => { draftCat = btn.dataset.cat; syncModalTiles(); });
-    });
-    document.querySelectorAll("[data-ottype]").forEach(btn => {
-      btn.addEventListener("click", () => { draftOtType = btn.dataset.ottype; syncModalTiles(); });
-    });
-    document.querySelectorAll("[data-period]").forEach(btn => {
-      btn.addEventListener("click", () => { draftPeriod = btn.dataset.period; syncModalTiles(); });
-    });
-    document.querySelectorAll("[data-nr]").forEach(btn => {
-      btn.addEventListener("click", () => { draftNr = btn.dataset.nr; syncModalTiles(); });
-    });
+    document.querySelectorAll("[data-cat]").forEach(btn => btn.addEventListener("click", () => { draftCat = btn.dataset.cat; syncModalTiles(); }));
+    document.querySelectorAll("[data-ottype]").forEach(btn => btn.addEventListener("click", () => { draftOtType = btn.dataset.ottype; syncModalTiles(); }));
+    document.querySelectorAll("[data-period]").forEach(btn => btn.addEventListener("click", () => { draftPeriod = btn.dataset.period; syncModalTiles(); }));
+    document.querySelectorAll("[data-nr]").forEach(btn => btn.addEventListener("click", () => { draftNr = btn.dataset.nr; syncModalTiles(); }));
 
     document.getElementById("closeModalBtn").addEventListener("click", closeDayModal);
     document.getElementById("cancelModalBtn").addEventListener("click", closeDayModal);
     document.getElementById("saveDayBtn").addEventListener("click", saveDayModal);
-    document.getElementById("deleteDayBtn").addEventListener("click", () => {
-      if (activeModalIso) delete state.entries[activeModalIso];
-      saveState();
-      closeDayModal();
-      renderCalendar();
-    });
+    document.getElementById("deleteDayBtn").addEventListener("click", () => { if (activeModalIso) delete state.entries[activeModalIso]; saveState(); closeDayModal(); renderCalendar(); });
 
-    document.querySelectorAll("[data-jd]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const [s, e] = btn.dataset.jd.split("-").map(Number);
-        draftJdBlocks.push({ start: s, end: e });
-        renderJdChips();
-      });
-    });
-
+    document.querySelectorAll("[data-jd]").forEach(btn => btn.addEventListener("click", () => { const [s, e] = btn.dataset.jd.split("-").map(Number); draftJdBlocks.push({ start: s, end: e }); renderJdChips(); }));
     document.getElementById("addJdBtn").addEventListener("click", () => {
-      const s = Number(document.getElementById("jdStart").value);
-      const e = Number(document.getElementById("jdEnd").value);
+      const s = Number(document.getElementById("jdStart").value); const e = Number(document.getElementById("jdEnd").value);
       if (Number.isNaN(s) || Number.isNaN(e) || s < 0 || s > 23 || e < 0 || e > 23) return;
-      draftJdBlocks.push({ start: s, end: e });
-      renderJdChips();
+      draftJdBlocks.push({ start: s, end: e }); renderJdChips();
     });
 
-    document.querySelectorAll(".pill[data-range]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill[data-range]").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        overviewRange = btn.dataset.range;
-        document.getElementById("customRangeBox").classList.toggle("hidden", overviewRange !== "custom");
-        renderOverview();
-      });
-    });
+    document.querySelectorAll(".pill[data-range]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".pill[data-range]").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active"); overviewRange = btn.dataset.range;
+      document.getElementById("customRangeBox").classList.toggle("hidden", overviewRange !== "custom");
+      renderOverview();
+    }));
     document.getElementById("rangeFrom").addEventListener("change", renderOverview);
     document.getElementById("rangeTo").addEventListener("change", renderOverview);
     document.getElementById("sortOtSelect").addEventListener("change", renderOverview);
@@ -1216,27 +969,18 @@
     document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.remove("open"));
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "dienstplan-6er-radl.json";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dienstplan-6er-radl.json"; a.click();
     });
     document.getElementById("importJsonInput").addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (parsed && typeof parsed === "object" && parsed.entries) {
-          state = { group: parsed.group || "C2", entries: parsed.entries };
-          saveState();
-          renderCalendar();
-          document.getElementById("settingsModal").classList.remove("open");
-        }
+        if (parsed && typeof parsed === "object" && parsed.entries) { state = { group: parsed.group || "C2", entries: parsed.entries }; saveState(); renderCalendar(); document.getElementById("settingsModal").classList.remove("open"); }
       } catch (_) {}
     });
 
     applyTabUI();
-    renderCalendar();
+    jumpToToday(false);
   </script>
 </body>
 </html>
