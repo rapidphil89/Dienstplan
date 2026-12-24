@@ -570,7 +570,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "dienstplan_6er_radl_v3";
+    const STORAGE_KEY = "dienstplan_6er_radl_v4";
 
     function getTodayIso() {
       const now = new Date();
@@ -598,8 +598,8 @@
     const DOW_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
     let state = loadState();
-    let currentYear = TODAY_Y;
-    let currentMonth = TODAY_M - 1;
+    let currentYear = TODAY_Y || 2026;
+    let currentMonth = (TODAY_M ? TODAY_M - 1 : 11);
     let activeTab = "plan";
     let activeModalIso = null;
 
@@ -608,18 +608,23 @@
     let draftPeriod = "Tag";
     let draftNr = "1. Nr.";
     let draftJdBlocks = [];
-    let overviewRange = String(TODAY_Y);
+    let overviewRange = String(currentYear);
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return { group: parsed.group || "C2", entries: parsed.entries || {} };
+          }
+        }
       } catch (_) {}
       return { group: "C2", entries: {} };
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
     function isoFromYMD(y, m, d) {
@@ -763,8 +768,8 @@
 
     function jumpToToday(pulse = true) {
       switchTab("plan");
-      currentYear = TODAY_Y;
-      currentMonth = TODAY_M - 1;
+      currentYear = TODAY_Y || 2026;
+      currentMonth = (TODAY_M ? TODAY_M - 1 : 11);
       document.getElementById("searchInput").value = "";
       renderCalendar();
       requestAnimationFrame(() => {
@@ -808,7 +813,7 @@
         if (e.category === "ot") {
           const h = Number(e.otHours || 0);
           totalOt += h;
-          monthSums[mIdx] += h;
+          if (mIdx >= 0 && mIdx < 12) monthSums[mIdx] += h;
           otRows.push({
             iso,
             hours: h,
@@ -834,4 +839,163 @@
       const sortMode = document.getElementById("sortOtSelect").value;
       otRows.sort((a, b) => sortMode === "asc" ? a.iso.localeCompare(b.iso) : sortMode === "hours-desc" ? b.hours - a.hours : b.iso.localeCompare(a.iso));
 
-      const list = document.getElementById
+      const list = document.getElementById("otProtocolList");
+      if (!otRows.length) {
+        list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;">Keine Überstunden im gewählten Zeitraum.</div>`;
+        return;
+      }
+      list.innerHTML = otRows.map(r => `
+        <div class="ot-item">
+          <div><strong>${formatDeDate(r.iso)}</strong> – ${escapeHtml(r.label)}</div>
+          <div style="color:var(--text-muted);font-size:12px;">${escapeHtml(r.variant)}</div>
+        </div>
+      `).join("");
+    }
+
+    function openDayModal(iso) {
+      activeModalIso = iso;
+      const dt = parseIso(iso);
+      const cycle = getCycleForIso(iso);
+      const e = state.entries[iso] || {};
+
+      document.getElementById("modalDateTitle").textContent = `${DOW_LONG[dt.getUTCDay()]}, ${dt.getUTCDate()}. ${MONTH_NAMES[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+      document.getElementById("modalCycleSub").textContent = `Tagdienst: ${cycle.T} • Nachtdienst: ${cycle.N}`;
+
+      draftCat = e.category === "vac" || e.category === "edu" ? e.category : (e.wdShift ? "wd" : "ot");
+      draftOtType = e.otType || "RDE";
+      draftPeriod = e.steherPeriod || "Tag";
+      draftNr = e.steherNr || "1. Nr.";
+      draftJdBlocks = Array.isArray(e.jdBlocks) ? [...e.jdBlocks] : [];
+
+      document.getElementById("otHoursInput").value = e.otHours ?? 12;
+      document.getElementById("vacEndDate").value = e.vacEnd || iso;
+      document.getElementById("eduKindSelect").value = e.eduKind || "Ausbildungstag";
+      document.getElementById("wdShiftSelect").value = e.wdShift || "";
+      document.getElementById("noteInput").value = e.note || "";
+
+      syncModalTiles();
+      renderJdChips();
+      document.getElementById("dayModal").classList.add("open");
+    }
+
+    function syncModalTiles() {
+      document.querySelectorAll("[data-cat]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.cat === draftCat));
+      document.getElementById("panelOt").classList.toggle("hidden", draftCat !== "ot");
+      document.getElementById("panelVac").classList.toggle("hidden", draftCat !== "vac");
+      document.getElementById("panelEdu").classList.toggle("hidden", draftCat !== "edu");
+      document.getElementById("panelWd").classList.toggle("hidden", draftCat !== "wd");
+
+      document.querySelectorAll("[data-ottype]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.ottype === draftOtType));
+      document.getElementById("steherPanel").classList.toggle("hidden", draftOtType !== "Steher");
+
+      document.querySelectorAll("[data-period]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.period === draftPeriod));
+      const isNight = draftPeriod === "Nacht";
+      document.getElementById("nr1Sub").textContent = isNight ? "19–22 & 01–04 Uhr" : "7–10 & 13–16 Uhr";
+      document.getElementById("nr2Sub").textContent = isNight ? "22–01 & 04–07 Uhr" : "10–13 & 16–19 Uhr";
+
+      document.querySelectorAll("[data-nr]").forEach(btn => btn.classList.toggle("active-amber", btn.dataset.nr === draftNr));
+    }
+
+    function renderJdChips() {
+      const wrap = document.getElementById("jdChips");
+      wrap.innerHTML = draftJdBlocks.map((b, i) => `
+        <span class="badge jd">${String(b.start).padStart(2,"0")}-${String(b.end).padStart(2,"0")}
+          <button type="button" data-del-jd="${i}" style="background:none;border:none;color:#fff;cursor:pointer;margin-left:4px;">×</button>
+        </span>
+      `).join("");
+      wrap.querySelectorAll("[data-del-jd]").forEach(btn => {
+        btn.addEventListener("click", () => { draftJdBlocks.splice(Number(btn.dataset.delJd), 1); renderJdChips(); });
+      });
+    }
+
+    function saveDayModal() {
+      if (!activeModalIso) return;
+      const existing = state.entries[activeModalIso] || {};
+      const note = document.getElementById("noteInput").value.trim();
+
+      const record = { ...existing, note, jdBlocks: draftJdBlocks.length ? [...draftJdBlocks] : (existing.jdBlocks || []) };
+
+      if (draftCat === "ot") {
+        record.category = "ot";
+        record.otType = draftOtType;
+        record.otHours = Number(document.getElementById("otHoursInput").value || 12);
+        if (draftOtType === "Steher") { record.steherPeriod = draftPeriod; record.steherNr = draftNr; }
+      } else if (draftCat === "vac") {
+        const vEnd = document.getElementById("vacEndDate").value;
+        const startDt = parseIso(activeModalIso);
+        const endDt = (vEnd && vEnd >= activeModalIso) ? parseIso(vEnd) : startDt;
+        const cursor = new Date(startDt);
+        while (cursor <= endDt) {
+          const iso = cursor.toISOString().slice(0, 10);
+          state.entries[iso] = { ...(state.entries[iso] || {}), category: "vac", vacEnd: vEnd || activeModalIso, note };
+          cursor.setUTCDate(cursor.getUTCDate() + 1);
+        }
+        saveState(); closeDayModal(); renderCalendar(); return;
+      } else if (draftCat === "edu") {
+        record.category = "edu";
+        record.eduKind = document.getElementById("eduKindSelect").value;
+      } else if (draftCat === "wd") {
+        record.wdShift = document.getElementById("wdShiftSelect").value;
+        record.jdBlocks = [...draftJdBlocks];
+      }
+
+      state.entries[activeModalIso] = record;
+      saveState(); closeDayModal(); renderCalendar();
+    }
+
+    function closeDayModal() { document.getElementById("dayModal").classList.remove("open"); activeModalIso = null; }
+
+    document.getElementById("groupSelect").addEventListener("change", e => { state.group = e.target.value; saveState(); renderCalendar(); });
+    document.getElementById("todayBtn").addEventListener("click", () => jumpToToday(true));
+    document.getElementById("viewSwitchBtn").addEventListener("click", () => switchTab(activeTab === "plan" ? "overview" : "plan"));
+    document.getElementById("prevMonthBtn").addEventListener("click", () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); });
+    document.getElementById("nextMonthBtn").addEventListener("click", () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); });
+    document.getElementById("searchInput").addEventListener("input", renderCalendar);
+
+    document.querySelectorAll("[data-cat]").forEach(btn => btn.addEventListener("click", () => { draftCat = btn.dataset.cat; syncModalTiles(); }));
+    document.querySelectorAll("[data-ottype]").forEach(btn => btn.addEventListener("click", () => { draftOtType = btn.dataset.ottype; syncModalTiles(); }));
+    document.querySelectorAll("[data-period]").forEach(btn => btn.addEventListener("click", () => { draftPeriod = btn.dataset.period; syncModalTiles(); }));
+    document.querySelectorAll("[data-nr]").forEach(btn => btn.addEventListener("click", () => { draftNr = btn.dataset.nr; syncModalTiles(); }));
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeDayModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeDayModal);
+    document.getElementById("saveDayBtn").addEventListener("click", saveDayModal);
+    document.getElementById("deleteDayBtn").addEventListener("click", () => { if (activeModalIso) delete state.entries[activeModalIso]; saveState(); closeDayModal(); renderCalendar(); });
+
+    document.querySelectorAll("[data-jd]").forEach(btn => btn.addEventListener("click", () => { const [s, e] = btn.dataset.jd.split("-").map(Number); draftJdBlocks.push({ start: s, end: e }); renderJdChips(); }));
+    document.getElementById("addJdBtn").addEventListener("click", () => {
+      const s = Number(document.getElementById("jdStart").value); const e = Number(document.getElementById("jdEnd").value);
+      if (Number.isNaN(s) || Number.isNaN(e) || s < 0 || s > 23 || e < 0 || e > 23) return;
+      draftJdBlocks.push({ start: s, end: e }); renderJdChips();
+    });
+
+    document.querySelectorAll(".pill[data-range]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".pill[data-range]").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active"); overviewRange = btn.dataset.range;
+      document.getElementById("customRangeBox").classList.toggle("hidden", overviewRange !== "custom");
+      renderOverview();
+    }));
+    document.getElementById("rangeFrom").addEventListener("change", renderOverview);
+    document.getElementById("rangeTo").addEventListener("change", renderOverview);
+    document.getElementById("sortOtSelect").addEventListener("change", renderOverview);
+
+    document.getElementById("settingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("open"));
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.remove("open"));
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dienstplan-6er-radl.json"; a.click();
+    });
+    document.getElementById("importJsonInput").addEventListener("change", async e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed && typeof parsed === "object" && parsed.entries) { state = { group: parsed.group || "C2", entries: parsed.entries }; saveState(); renderCalendar(); document.getElementById("settingsModal").classList.remove("open"); }
+      } catch (_) {}
+    });
+
+    applyTabUI();
+    renderCalendar();
+    jumpToToday(false);
+  </script>
+</body>
+</html>
