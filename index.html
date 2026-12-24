@@ -45,7 +45,8 @@
       flex-direction: column;
       overflow: hidden;
       background: var(--bg-app);
-      padding-top: max(6px, env(safe-area-inset-top));
+      /* Ein Stückchen weiter runter oben, ohne unten Platz zu verschenken */
+      padding-top: max(12px, env(safe-area-inset-top));
     }
 
     .top-stripe {
@@ -53,13 +54,12 @@
       background: var(--red-stripe);
       width: 100%;
       flex: 0 0 auto;
-      border-radius: 0 0 2px 2px;
     }
 
     header.app-header {
       background: linear-gradient(180deg, var(--bg-header) 0%, #081024 100%);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px 11px;
+      padding: 12px 12px 11px;
       flex: 0 0 auto;
       z-index: 20;
     }
@@ -69,7 +69,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -246,17 +246,22 @@
     }
 
     .bottom-bar {
-      flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      background: rgba(8, 15, 32, 0.98); border-top: 1px solid var(--border);
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      /* Kein aufgeblähtes Safe-Area-Padding mehr -> sitzt knapp unten */
+      padding: 6px 12px 6px;
+      background: rgba(8, 15, 32, 0.98);
+      border-top: 1px solid var(--border);
     }
     .search-input {
-      flex: 1; height: 36px; border-radius: 10px;
+      flex: 1; height: 34px; border-radius: 10px;
       border: 1px solid var(--border-strong); background: var(--bg-card);
       color: var(--text); padding: 0 11px; font-size: 13px; outline: none;
     }
     .month-ot-badge {
-      height: 36px; padding: 0 11px; border-radius: 10px;
+      height: 34px; padding: 0 11px; border-radius: 10px;
       display: inline-flex; align-items: center; font-size: 12px; font-weight: 800;
       background: rgba(245, 158, 11, 0.16); color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.4); white-space: nowrap;
@@ -287,7 +292,7 @@
     .modal-sheet {
       width: 100%; max-width: 780px; max-height: 90dvh; overflow-y: auto;
       background: #10192e; border-top: 1px solid var(--border-strong);
-      border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      border-radius: 18px 18px 0 0; padding: 16px 16px 16px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
     .modal-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
@@ -660,6 +665,14 @@
       return blocks.map(b => `${String(b.start).padStart(2, "0")}-${String(b.end).padStart(2, "0")}`).join(", ");
     }
 
+    function formatOtLabel(entry) {
+      const h = entry.otHours || 12;
+      if (entry.otType === "Steher") {
+        return `24h Dienst - Steher ${entry.steherNr || "1. Nr."}`;
+      }
+      return `24h Dienst - ${entry.otType || "RDE"} ${h}h`;
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
@@ -693,10 +706,7 @@
         const badges = [];
         if (entry.wdShift) badges.push({ cls: "note", txt: entry.wdShift });
         if (entry.category === "ot") {
-          const detail = entry.otType === "Steher"
-            ? `${entry.otHours || 12}h Steher (${entry.steherPeriod || "Tag"} · ${entry.steherNr || "1. Nr."})`
-            : `${entry.otHours || 12}h ${entry.otType || "RDE"}`;
-          badges.push({ cls: "ot", txt: detail });
+          badges.push({ cls: "ot", txt: formatOtLabel(entry) });
         }
         if (entry.category === "vac") badges.push({ cls: "vac", txt: "☀️ Urlaub" });
         if (entry.category === "edu") badges.push({ cls: "edu", txt: entry.eduKind || "Ausbildungstag" });
@@ -705,7 +715,8 @@
         const searchable = [
           iso, formatDeDate(iso), cycle.T, cycle.N,
           entry.wdShift || "", entry.otType || "", entry.steherPeriod || "",
-          entry.steherNr || "", entry.eduKind || "", entry.note || "", jdText
+          entry.steherNr || "", entry.eduKind || "", entry.note || "", jdText,
+          entry.category === "ot" ? formatOtLabel(entry) : ""
         ].join(" ").toLowerCase();
 
         if (query && !searchable.includes(query)) continue;
@@ -803,8 +814,8 @@
           otRows.push({
             iso,
             hours: h,
-            type: e.otType || "RDE",
-            variant: e.otType === "Steher" ? `${e.steherPeriod || "Tag"} · ${e.steherNr || "1. Nr."}` : ""
+            label: formatOtLabel(e),
+            variant: e.otType === "Steher" ? `${e.steherPeriod || "Tag"}` : ""
           });
         }
         if (Array.isArray(e.jdBlocks)) {
@@ -832,7 +843,7 @@
       }
       list.innerHTML = otRows.map(r => `
         <div class="ot-item">
-          <div><strong>${formatDeDate(r.iso)}</strong> – ${r.hours}h ${escapeHtml(r.type)}</div>
+          <div><strong>${formatDeDate(r.iso)}</strong> – ${escapeHtml(r.label)}</div>
           <div style="color:var(--text-muted);font-size:12px;">${escapeHtml(r.variant)}</div>
         </div>
       `).join("");
