@@ -21,6 +21,7 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #2563eb;
+      --amber: #f59e0b;
       --today-bg: rgba(200, 16, 46, 0.18);
     }
 
@@ -32,15 +33,17 @@
       background: var(--bg-app);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      min-height: 100%;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     .app-shell {
       max-width: 780px;
       margin: 0 auto;
-      min-height: 100dvh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       background: var(--bg-app);
       padding-top: env(safe-area-inset-top);
     }
@@ -57,6 +60,7 @@
       border-bottom: 1px solid var(--border);
       padding: 9px 12px 10px;
       flex: 0 0 auto;
+      z-index: 20;
     }
 
     .header-top {
@@ -70,21 +74,21 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       line-height: 1;
       text-transform: uppercase;
     }
 
     .shield-icon {
-      width: 20px;
-      height: 23px;
+      width: 22px;
+      height: 25px;
       flex: 0 0 auto;
       display: block;
     }
@@ -96,7 +100,7 @@
       color: #fecdd3;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -106,20 +110,25 @@
 
     .header-controls {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: 88px 1fr auto;
       align-items: center;
       gap: 7px;
+      transition: grid-template-columns 0.18s ease;
+    }
+    .header-controls.is-wd {
+      grid-template-columns: minmax(145px, 1.35fr) 1fr auto;
     }
 
     select.ctrl-select {
       height: 34px;
+      width: 100%;
       border-radius: 9px;
       border: 1px solid rgba(147, 197, 253, 0.45);
       background-color: var(--accent);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
-      padding: 0 10px;
+      padding: 0 8px;
       cursor: pointer;
     }
 
@@ -165,6 +174,7 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
+      overflow: hidden;
     }
 
     .month-bar {
@@ -175,6 +185,7 @@
       background: var(--bg-row);
       border-bottom: 1px solid var(--border);
       gap: 8px;
+      flex: 0 0 auto;
     }
 
     .month-label { font-size: 14px; font-weight: 700; text-align: center; flex: 1; }
@@ -202,9 +213,15 @@
       background: #091020;
       border-bottom: 1px solid var(--border);
       text-transform: uppercase;
+      flex: 0 0 auto;
     }
 
-    .cal-list { flex: 1; overflow-y: auto; }
+    .cal-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
 
     .cal-row {
       display: grid;
@@ -271,15 +288,12 @@
     }
 
     .bottom-bar {
-      position: sticky;
-      bottom: 0;
-      z-index: 40;
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      background: rgba(8, 15, 32, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(8, 15, 32, 0.98);
       border-top: 1px solid var(--border);
     }
 
@@ -310,6 +324,10 @@
     }
 
     .overview-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -374,10 +392,12 @@
       font-size: 13px;
     }
 
+    /* Modal im Screenshot-Stil */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -388,15 +408,72 @@
     .modal-sheet {
       width: 100%;
       max-width: 780px;
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
-      background: var(--bg-surface);
-      border-top: 2px solid var(--red-stripe);
-      border-radius: 16px 16px 0 0;
-      padding: 16px;
+      background: #10192e;
+      border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
     }
 
-    .field { margin-bottom: 12px; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .modal-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .section-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 12px 0 8px;
+    }
+
+    .tile-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tile-btn {
+      appearance: none;
+      text-align: left;
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: #141f38;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .tile-btn.active-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .tile-btn.active-blue {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: #60a5fa;
+    }
+    .tile-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
+    .tile-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .sub-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0b1326;
+      border: 1px solid var(--border);
+    }
+
+    .field { margin-top: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     .field input, .field select {
       width: 100%;
@@ -409,10 +486,21 @@
     }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .jd-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .jd-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .modal-footer-right { display: flex; gap: 8px; }
+
+    .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
     .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -433,7 +521,7 @@
         <button id="todayBtn" class="today-pill" type="button">Heute 23.12.</button>
       </div>
 
-      <div class="header-controls">
+      <div id="headerControls" class="header-controls">
         <select id="groupSelect" class="ctrl-select" aria-label="Gruppe wählen">
           <option value="A1">A1</option>
           <option value="A2">A2</option>
@@ -443,8 +531,8 @@
           <option value="C2" selected>C2</option>
           <option value="WD">Wechseldienst</option>
         </select>
-        <button id="viewSwitchBtn" class="switch-btn" type="button" title="Zwischen Kalender und Übersicht wechseln">
-          <span id="viewSwitchLabel">Kalender</span>
+        <button id="viewSwitchBtn" class="switch-btn" type="button" title="Ansicht wechseln">
+          <span id="viewSwitchLabel">Übersicht</span>
           <span style="opacity:0.7;">⇄</span>
         </button>
         <button id="settingsBtn" class="icon-btn" type="button" title="Export / Import">⚙</button>
@@ -502,7 +590,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div class="card-title" style="margin:0;">Überstunden-Protokoll</div>
-          <select id="sortOtSelect" class="ctrl-select" style="height:30px;font-size:12px;">
+          <select id="sortOtSelect" class="ctrl-select" style="height:30px;font-size:12px;width:auto;">
             <option value="desc">Absteigend (Datum)</option>
             <option value="asc">Aufsteigend (Datum)</option>
             <option value="hours-desc">Stunden (höchste)</option>
@@ -513,81 +601,126 @@
     </section>
   </div>
 
-  <!-- Day Edit Modal -->
+  <!-- Day Edit Modal (Screenshot-Design) -->
   <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong id="modalDateTitle">Tag bearbeiten</strong>
-        <button id="closeModalBtn" class="btn-secondary" type="button" style="padding:5px 10px;">✕</button>
+      <div class="modal-head">
+        <div>
+          <div id="modalDateTitle" style="font-size:18px;font-weight:800;">Mittwoch, 9. Dezember 2026</div>
+          <div id="modalCycleSub" class="modal-sub">Tagdienst: B • Nachtdienst: C2</div>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Schließen">✕</button>
       </div>
 
-      <div id="wdShiftBox" class="field hidden">
-        <label>Wechseldienst-Schicht</label>
-        <select id="wdShiftSelect">
-          <option value="">— Keine Schicht —</option>
-          <option value="T12 (07–19)">T12 (07–19)</option>
-          <option value="N12 (19–07)">N12 (19–07)</option>
-          <option value="24h (07–07)">24h (07–07)</option>
-          <option value="24h (19–19)">24h (19–19)</option>
-        </select>
+      <div class="section-lbl">Neuen Eintrag hinzufügen</div>
+      <div class="tile-grid-2">
+        <button type="button" class="tile-btn active-amber" data-cat="ot">
+          <div class="tile-title">Überstunden</div>
+        </button>
+        <button type="button" class="tile-btn" data-cat="vac">
+          <div class="tile-title">Urlaub</div>
+        </button>
+        <button type="button" class="tile-btn" data-cat="edu">
+          <div class="tile-title">Ausbild. / Notiz</div>
+        </button>
+        <button type="button" class="tile-btn" data-cat="wd">
+          <div class="tile-title">Wechseldienst</div>
+        </button>
       </div>
 
-      <div class="field">
-        <label>Kategorie</label>
-        <select id="categorySelect">
-          <option value="none">Nur Notiz / Standard</option>
-          <option value="ot">Überstunden</option>
-          <option value="vac">Urlaub (Zeitraum)</option>
-          <option value="edu">Ausbildungstag</option>
-        </select>
-      </div>
+      <div id="panelOt" class="sub-panel">
+        <div class="tile-grid-2">
+          <button type="button" class="tile-btn active-amber" data-ottype="RDE">
+            <div class="tile-title">1. RDE</div>
+            <div class="tile-sub">Nach dem Dienst</div>
+          </button>
+          <button type="button" class="tile-btn" data-ottype="VDA">
+            <div class="tile-title">2. VDA</div>
+            <div class="tile-sub">Vor Dienstantritt</div>
+          </button>
+          <button type="button" class="tile-btn" data-ottype="Steher">
+            <div class="tile-title">3. Steher</div>
+            <div class="tile-sub">Parlament (12h)</div>
+          </button>
+          <button type="button" class="tile-btn" data-ottype="Frei">
+            <div class="tile-title">4. Frei wählbar</div>
+            <div class="tile-sub">Eigene Überstd.</div>
+          </button>
+        </div>
 
-      <div id="otBox" class="hidden">
-        <div class="row-2">
-          <div class="field">
-            <label>Überstunden-Art</label>
-            <select id="otTypeSelect">
-              <option value="RDE">RDE</option>
-              <option value="VDA">VDA</option>
-              <option value="Steher">Steher (Parlament)</option>
-              <option value="Frei">Frei wählbar</option>
-            </select>
+        <div id="steherPanel" class="sub-panel hidden">
+          <div class="section-lbl" style="margin-top:0;">Steher-Zeitraum</div>
+          <div class="tile-grid-2">
+            <button type="button" class="tile-btn active-amber" data-period="Tag">
+              <div class="tile-title">☀️ Tag</div>
+            </button>
+            <button type="button" class="tile-btn" data-period="Nacht">
+              <div class="tile-title">🌙 Nacht</div>
+            </button>
           </div>
-          <div class="field">
-            <label>Stunden</label>
-            <input type="number" id="otHoursInput" min="1" max="24" step="0.5" value="12" />
+
+          <div class="section-lbl">Einteilung (inkl. Journaldienst = 12h)</div>
+          <div class="tile-grid-2">
+            <button type="button" class="tile-btn active-amber" data-nr="1. Nr.">
+              <div class="tile-title">1. Nr.</div>
+              <div id="nr1Sub" class="tile-sub">7–10 & 13–16 Uhr</div>
+            </button>
+            <button type="button" class="tile-btn" data-nr="2. Nr.">
+              <div class="tile-title">2. Nr.</div>
+              <div id="nr2Sub" class="tile-sub">10–13 & 16–19 Uhr</div>
+            </button>
           </div>
         </div>
-        <div id="steherBox" class="field hidden">
-          <label>Steher-Variante</label>
-          <select id="steherVariantSelect">
-            <option value="Tag 1. Nr (07–10, 13–16 + JD)">Tag 1. Nr (07–10, 13–16 + JD)</option>
-            <option value="Tag 2. Nr (10–13, 16–19 + JD)">Tag 2. Nr (10–13, 16–19 + JD)</option>
-            <option value="Nacht 1. Nr (19–22, 01–04 + JD)">Nacht 1. Nr (19–22, 01–04 + JD)</option>
-            <option value="Nacht 2. Nr (22–01, 04–07 + JD)">Nacht 2. Nr (22–01, 04–07 + JD)</option>
+
+        <div class="field">
+          <label>Stunden (1–12h Standard, frei anpassbar)</label>
+          <input type="number" id="otHoursInput" min="0.5" max="24" step="0.5" value="12" />
+        </div>
+      </div>
+
+      <div id="panelVac" class="sub-panel hidden">
+        <div class="field" style="margin-top:0;">
+          <label>Urlaub bis (inklusive, Standard 1 Tag)</label>
+          <input type="date" id="vacEndDate" />
+        </div>
+      </div>
+
+      <div id="panelEdu" class="sub-panel hidden">
+        <div class="field" style="margin-top:0;">
+          <label>Typ</label>
+          <select id="eduKindSelect">
+            <option value="Ausbildung">Ausbildungstag</option>
+            <option value="Notiz">Nur Notiz</option>
           </select>
         </div>
       </div>
 
-      <div id="vacBox" class="field hidden">
-        <label>Urlaub bis (inklusive)</label>
-        <input type="date" id="vacEndDate" />
-      </div>
-
-      <div id="jdBox" class="field hidden">
-        <label>Journaldienst-Blöcke (volle Stunden, z. B. 01-03, 22-01)</label>
-        <div class="row-2">
-          <input type="number" id="jdStart" min="0" max="23" placeholder="Von (0–23)" />
-          <input type="number" id="jdEnd" min="0" max="23" placeholder="Bis (0–23)" />
+      <div id="panelWd" class="sub-panel hidden">
+        <div class="field" style="margin-top:0;">
+          <label>Wechseldienst-Schicht</label>
+          <select id="wdShiftSelect">
+            <option value="">— Keine Schicht —</option>
+            <option value="T12 (07–19)">T12 (07–19)</option>
+            <option value="N12 (19–07)">N12 (19–07)</option>
+            <option value="24h (07–07)">24h (07–07)</option>
+            <option value="24h (19–19)">24h (19–19)</option>
+          </select>
         </div>
-        <div class="jd-chip-row">
-          <button type="button" class="pill" data-jd="1-3">01–03</button>
-          <button type="button" class="pill" data-jd="22-1">22–01</button>
-          <button type="button" class="pill" data-jd="4-7">04–07</button>
-          <button type="button" class="pill" data-jd="19-22">19–22</button>
-          <button type="button" id="addJdBtn" class="btn-secondary" style="padding:4px 10px;font-size:12px;">+ Block</button>
+        <div class="field">
+          <label>Journaldienst-Blöcke (z. B. 01-03, rechts angezeigt)</label>
+          <div class="row-2">
+            <input type="number" id="jdStart" min="0" max="23" placeholder="Von (0–23)" />
+            <input type="number" id="jdEnd" min="0" max="23" placeholder="Bis (0–23)" />
+          </div>
+          <div class="jd-chip-row">
+            <button type="button" class="pill" data-jd="1-3">01–03</button>
+            <button type="button" class="pill" data-jd="22-1">22–01</button>
+            <button type="button" class="pill" data-jd="4-7">04–07</button>
+            <button type="button" class="pill" data-jd="19-22">19–22</button>
+            <button type="button" id="addJdBtn" class="btn-secondary" style="padding:4px 10px;font-size:12px;">+ Block</button>
+          </div>
+          <div id="jdChips" class="jd-chip-row"></div>
         </div>
-        <div id="jdChips" class="jd-chip-row"></div>
       </div>
 
       <div class="field">
@@ -595,9 +728,12 @@
         <input type="text" id="noteInput" placeholder="Freie Notiz..." />
       </div>
 
-      <div class="modal-actions">
+      <div class="modal-footer">
         <button id="deleteDayBtn" class="btn-secondary" type="button">Löschen</button>
-        <button id="saveDayBtn" class="btn-primary" type="button">Speichern</button>
+        <div class="modal-footer-right">
+          <button id="cancelModalBtn" class="btn-secondary" type="button">Abbrechen</button>
+          <button id="saveDayBtn" class="btn-primary" type="button">Speichern</button>
+        </div>
       </div>
     </div>
   </div>
@@ -605,11 +741,11 @@
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>Daten sichern & übertragen</strong>
-        <button id="closeSettingsBtn" class="btn-secondary" type="button" style="padding:5px 10px;">✕</button>
+      <div class="modal-head">
+        <strong style="font-size:16px;">Daten sichern & übertragen</strong>
+        <button id="closeSettingsBtn" class="icon-btn" type="button">✕</button>
       </div>
-      <div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap;">
+      <div class="modal-footer-right" style="flex-wrap:wrap;">
         <button id="exportJsonBtn" class="btn-primary" type="button">JSON Export</button>
         <label class="btn-secondary" style="cursor:pointer;">
           JSON Import
@@ -620,7 +756,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "dienstplan_6er_radl_v1";
+    const STORAGE_KEY = "dienstplan_6er_radl_v2";
     const TODAY_ISO = "2026-12-23";
 
     const CYCLE_6 = [
@@ -638,12 +774,18 @@
       "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
     const DOW_NAMES = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    const DOW_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
     let state = loadState();
     let currentYear = 2026;
     let currentMonth = 11;
     let activeTab = "plan";
     let activeModalIso = null;
+
+    let draftCat = "ot";
+    let draftOtType = "RDE";
+    let draftPeriod = "Tag";
+    let draftNr = "1. Nr.";
     let draftJdBlocks = [];
     let overviewRange = "2026";
 
@@ -704,7 +846,12 @@
       return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
+    function syncHeaderGroupWidth() {
+      document.getElementById("headerControls").classList.toggle("is-wd", state.group === "WD");
+    }
+
     function renderCalendar() {
+      syncHeaderGroupWidth();
       const list = document.getElementById("calendarList");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       document.getElementById("groupSelect").value = state.group;
@@ -725,21 +872,21 @@
 
         const jdText = formatJdSummary(entry.jdBlocks);
         const badges = [];
-        if (state.group === "WD" && entry.wdShift) badges.push({ cls: "note", txt: entry.wdShift });
+        if (entry.wdShift) badges.push({ cls: "note", txt: entry.wdShift });
         if (entry.category === "ot") {
-          const label = entry.otType === "Steher" && entry.steherVariant
-            ? `${entry.otHours || 0}h Steher (${entry.steherVariant})`
-            : `${entry.otHours || 0}h ${entry.otType || "RDE"}`;
-          badges.push({ cls: "ot", txt: label });
+          const detail = entry.otType === "Steher"
+            ? `${entry.otHours || 12}h Steher (${entry.steherPeriod || "Tag"} · ${entry.steherNr || "1. Nr."})`
+            : `${entry.otHours || 12}h ${entry.otType || "RDE"}`;
+          badges.push({ cls: "ot", txt: detail });
         }
         if (entry.category === "vac") badges.push({ cls: "vac", txt: "Urlaub" });
-        if (entry.category === "edu") badges.push({ cls: "edu", txt: "Ausbildung" });
+        if (entry.category === "edu") badges.push({ cls: "edu", txt: entry.eduKind || "Ausbildung" });
         if (entry.note) badges.push({ cls: "note", txt: entry.note });
 
         const searchable = [
           iso, formatDeDate(iso), cycle.T, cycle.N,
-          entry.wdShift || "", entry.otType || "", entry.steherVariant || "",
-          entry.note || "", jdText
+          entry.wdShift || "", entry.otType || "", entry.steherPeriod || "",
+          entry.steherNr || "", entry.note || "", jdText
         ].join(" ").toLowerCase();
 
         if (query && !searchable.includes(query)) continue;
@@ -777,7 +924,8 @@
       document.getElementById("overviewView").classList.toggle("hidden", isPlan);
       const btn = document.getElementById("viewSwitchBtn");
       btn.classList.toggle("is-overview", !isPlan);
-      document.getElementById("viewSwitchLabel").textContent = isPlan ? "Kalender" : "Übersicht";
+      // Zeigt immer das Ziel an, auf das gewechselt wird
+      document.getElementById("viewSwitchLabel").textContent = isPlan ? "Übersicht" : "Kalender";
       if (!isPlan) renderOverview();
     }
 
@@ -793,9 +941,11 @@
       document.getElementById("searchInput").value = "";
       renderCalendar();
       requestAnimationFrame(() => {
-        const target = document.querySelector(`.cal-row[data-iso="${TODAY_ISO}"]`);
+        const list = document.getElementById("calendarList");
+        const target = list.querySelector(`.cal-row[data-iso="${TODAY_ISO}"]`);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          const offset = target.offsetTop - list.offsetTop - (list.clientHeight / 2) + (target.clientHeight / 2);
+          list.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
           target.classList.remove("pulse-highlight");
           void target.offsetWidth;
           target.classList.add("pulse-highlight");
@@ -830,7 +980,12 @@
           const h = Number(e.otHours || 0);
           totalOt += h;
           monthSums[mIdx] += h;
-          otRows.push({ iso, hours: h, type: e.otType || "RDE", variant: e.steherVariant || "" });
+          otRows.push({
+            iso,
+            hours: h,
+            type: e.otType || "RDE",
+            variant: e.otType === "Steher" ? `${e.steherPeriod || "Tag"} · ${e.steherNr || "1. Nr."}` : ""
+          });
         }
         if (Array.isArray(e.jdBlocks)) {
           totalJd += e.jdBlocks.reduce((acc, b) => acc + jdHours(b), 0);
@@ -865,32 +1020,55 @@
 
     function openDayModal(iso) {
       activeModalIso = iso;
+      const dt = parseIso(iso);
+      const cycle = getCycleForIso(iso);
       const e = state.entries[iso] || {};
-      document.getElementById("modalDateTitle").textContent = `${formatDeDate(iso)} (${state.group === "WD" ? "Wechseldienst" : state.group})`;
-      document.getElementById("wdShiftBox").classList.toggle("hidden", state.group !== "WD");
-      document.getElementById("jdBox").classList.toggle("hidden", state.group !== "WD");
-      document.getElementById("wdShiftSelect").value = e.wdShift || "";
 
-      const cat = e.category || "none";
-      document.getElementById("categorySelect").value = cat;
-      document.getElementById("otTypeSelect").value = e.otType || "RDE";
-      document.getElementById("otHoursInput").value = e.otHours ?? 12;
-      document.getElementById("steherVariantSelect").value = e.steherVariant || "Tag 1. Nr (07–10, 13–16 + JD)";
-      document.getElementById("vacEndDate").value = e.vacEnd || iso;
-      document.getElementById("noteInput").value = e.note || "";
+      document.getElementById("modalDateTitle").textContent = `${DOW_LONG[dt.getUTCDay()]}, ${dt.getUTCDate()}. ${MONTH_NAMES[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+      document.getElementById("modalCycleSub").textContent = `Tagdienst: ${cycle.T} • Nachtdienst: ${cycle.N}`;
+
+      // Standardmäßig RDE & Überstunden
+      draftCat = e.category === "vac" || e.category === "edu" ? e.category : (e.wdShift ? "wd" : "ot");
+      draftOtType = e.otType || "RDE";
+      draftPeriod = e.steherPeriod || "Tag";
+      draftNr = e.steherNr || "1. Nr.";
       draftJdBlocks = Array.isArray(e.jdBlocks) ? [...e.jdBlocks] : [];
 
-      syncModalVisibility();
+      document.getElementById("otHoursInput").value = e.otHours ?? 12;
+      document.getElementById("vacEndDate").value = e.vacEnd || iso;
+      document.getElementById("eduKindSelect").value = e.eduKind || "Ausbildung";
+      document.getElementById("wdShiftSelect").value = e.wdShift || "";
+      document.getElementById("noteInput").value = e.note || "";
+
+      syncModalTiles();
       renderJdChips();
       document.getElementById("dayModal").classList.add("open");
     }
 
-    function syncModalVisibility() {
-      const cat = document.getElementById("categorySelect").value;
-      const otType = document.getElementById("otTypeSelect").value;
-      document.getElementById("otBox").classList.toggle("hidden", cat !== "ot");
-      document.getElementById("steherBox").classList.toggle("hidden", !(cat === "ot" && otType === "Steher"));
-      document.getElementById("vacBox").classList.toggle("hidden", cat !== "vac");
+    function syncModalTiles() {
+      document.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.classList.toggle("active-amber", btn.dataset.cat === draftCat);
+      });
+      document.getElementById("panelOt").classList.toggle("hidden", draftCat !== "ot");
+      document.getElementById("panelVac").classList.toggle("hidden", draftCat !== "vac");
+      document.getElementById("panelEdu").classList.toggle("hidden", draftCat !== "edu");
+      document.getElementById("panelWd").classList.toggle("hidden", draftCat !== "wd");
+
+      document.querySelectorAll("[data-ottype]").forEach(btn => {
+        btn.classList.toggle("active-amber", btn.dataset.ottype === draftOtType);
+      });
+      document.getElementById("steherPanel").classList.toggle("hidden", draftOtType !== "Steher");
+
+      document.querySelectorAll("[data-period]").forEach(btn => {
+        btn.classList.toggle("active-amber", btn.dataset.period === draftPeriod);
+      });
+      const isNight = draftPeriod === "Nacht";
+      document.getElementById("nr1Sub").textContent = isNight ? "19–22 & 01–04 Uhr" : "7–10 & 13–16 Uhr";
+      document.getElementById("nr2Sub").textContent = isNight ? "22–01 & 04–07 Uhr" : "10–13 & 16–19 Uhr";
+
+      document.querySelectorAll("[data-nr]").forEach(btn => {
+        btn.classList.toggle("active-amber", btn.dataset.nr === draftNr);
+      });
     }
 
     function renderJdChips() {
@@ -910,38 +1088,47 @@
 
     function saveDayModal() {
       if (!activeModalIso) return;
-      const cat = document.getElementById("categorySelect").value;
+      const existing = state.entries[activeModalIso] || {};
       const note = document.getElementById("noteInput").value.trim();
-      const wdShift = state.group === "WD" ? document.getElementById("wdShiftSelect").value : "";
-      const jdBlocks = state.group === "WD" ? [...draftJdBlocks] : [];
 
-      const record = { category: cat, note, wdShift, jdBlocks };
-      if (cat === "ot") {
-        record.otType = document.getElementById("otTypeSelect").value;
-        record.otHours = Number(document.getElementById("otHoursInput").value || 0);
-        if (record.otType === "Steher") record.steherVariant = document.getElementById("steherVariantSelect").value;
-      }
+      const record = {
+        ...existing,
+        note,
+        jdBlocks: draftJdBlocks.length ? [...draftJdBlocks] : (existing.jdBlocks || [])
+      };
 
-      const startDt = parseIso(activeModalIso);
-      let endIso = activeModalIso;
-      if (cat === "vac") {
+      if (draftCat === "ot") {
+        record.category = "ot";
+        record.otType = draftOtType;
+        record.otHours = Number(document.getElementById("otHoursInput").value || 12);
+        if (draftOtType === "Steher") {
+          record.steherPeriod = draftPeriod;
+          record.steherNr = draftNr;
+        }
+      } else if (draftCat === "vac") {
+        record.category = "vac";
         const vEnd = document.getElementById("vacEndDate").value;
-        if (vEnd && vEnd >= activeModalIso) endIso = vEnd;
+        const startDt = parseIso(activeModalIso);
+        const endDt = (vEnd && vEnd >= activeModalIso) ? parseIso(vEnd) : startDt;
+        const cursor = new Date(startDt);
+        while (cursor <= endDt) {
+          const iso = cursor.toISOString().slice(0, 10);
+          state.entries[iso] = { ...(state.entries[iso] || {}), category: "vac", vacEnd: vEnd || activeModalIso, note };
+          cursor.setUTCDate(cursor.getUTCDate() + 1);
+        }
+        saveState();
+        closeDayModal();
+        renderCalendar();
+        return;
+      } else if (draftCat === "edu") {
+        record.category = "edu";
+        record.eduKind = document.getElementById("eduKindSelect").value;
+      } else if (draftCat === "wd") {
+        record.wdShift = document.getElementById("wdShiftSelect").value;
+        record.jdBlocks = [...draftJdBlocks];
       }
 
-      const cursor = new Date(startDt);
-      const endDt = parseIso(endIso);
-      while (cursor <= endDt) {
-        const iso = cursor.toISOString().slice(0, 10);
-        const existing = state.entries[iso] || {};
-        state.entries[iso] = {
-          ...existing,
-          ...record,
-          jdBlocks: iso === activeModalIso ? jdBlocks : (existing.jdBlocks || [])
-        };
-        cursor.setUTCDate(cursor.getUTCDate() + 1);
-      }
-
+      state.entries[activeModalIso] = record;
       saveState();
       closeDayModal();
       renderCalendar();
@@ -973,9 +1160,21 @@
     });
     document.getElementById("searchInput").addEventListener("input", renderCalendar);
 
-    document.getElementById("categorySelect").addEventListener("change", syncModalVisibility);
-    document.getElementById("otTypeSelect").addEventListener("change", syncModalVisibility);
+    document.querySelectorAll("[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => { draftCat = btn.dataset.cat; syncModalTiles(); });
+    });
+    document.querySelectorAll("[data-ottype]").forEach(btn => {
+      btn.addEventListener("click", () => { draftOtType = btn.dataset.ottype; syncModalTiles(); });
+    });
+    document.querySelectorAll("[data-period]").forEach(btn => {
+      btn.addEventListener("click", () => { draftPeriod = btn.dataset.period; syncModalTiles(); });
+    });
+    document.querySelectorAll("[data-nr]").forEach(btn => {
+      btn.addEventListener("click", () => { draftNr = btn.dataset.nr; syncModalTiles(); });
+    });
+
     document.getElementById("closeModalBtn").addEventListener("click", closeDayModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeDayModal);
     document.getElementById("saveDayBtn").addEventListener("click", saveDayModal);
     document.getElementById("deleteDayBtn").addEventListener("click", () => {
       if (activeModalIso) delete state.entries[activeModalIso];
